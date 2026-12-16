@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zara Khan | Digital Marketing</title>
+<title>Zara Khan | Marketing Management</title>
 <meta name="description" content="Zara Khan is a digital marketer crafting purposeful visuals, brand identities, and digital experiences.">
-<meta property="og:title" content="Zara Khan | Digital Marketing">
+<meta property="og:title" content="Zara Khan | Marketing Management">
 <meta property="og:description" content="Crafting purposeful visuals, brand identities, and digital experiences.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,565 +15,178 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --bg:#f0efed;
-  --grid:#00000009;
   --menubar-bg:rgba(236,233,229,0.88);
   --dock-bg:rgba(255,255,255,0.48);
   --text:#141412;
   --muted:#403f3a;
   --faint:#726f66;
   --accent:#2c5c8a;
-  --folder-blue:#4a90d9;
   --win-bg:#f5f4f2;
   --win-chrome:#e8e6e2;
-  --border:rgba(0,0,0,0.1);
   --shadow-icon:0 2px 8px rgba(0,0,0,0.18);
   --shadow-win:0 24px 80px rgba(0,0,0,0.28),0 8px 24px rgba(0,0,0,0.16),0 0 0 0.5px rgba(0,0,0,0.12);
   --radius-win:12px;
   --transition:0.2s cubic-bezier(0.4,0,0.2,1);
 }
-html,body{width:100%;height:100%;overflow:hidden;user-select:none;}
-body{
-  font-family:'Inter',system-ui,-apple-system,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  -webkit-font-smoothing:antialiased;
-  position:relative;
-}
+html,body{width:100%;height:100%;overflow:hidden;user-select:none}
+input,textarea{user-select:text}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;position:relative}
 
-/* ── BACKGROUND ── */
-.desktop-grid{
-  position:fixed;inset:0;
-  background-image:url('background.jpg');
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  pointer-events:none;
-  z-index:0;
-}
+/* Background */
+.desktop-bg{position:fixed;inset:0;background:url('background.jpg') center/cover no-repeat;pointer-events:none;z-index:0}
 
-/* ── MENU BAR ── */
-.menubar{
-  position:fixed;top:0;left:0;right:0;height:28px;
-  background:var(--menubar-bg);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border-bottom:0.5px solid rgba(0,0,0,0.12);
-  display:flex;align-items:center;
-  padding:0 14px;justify-content:space-between;
-  z-index:1000;font-size:12.5px;
-}
-.menubar-left{display:flex;align-items:center;gap:0;}
-.apple-logo{
-  display:flex;align-items:center;
-  width:14px;height:16px;
-  margin-right:14px;cursor:default;
-  color:var(--text);
-}
-.apple-logo svg{width:100%;height:100%;display:block;}
-.menu-brand{font-weight:600;color:var(--text);margin-right:18px;cursor:default;}
-.menu-item{
-  color:var(--text);padding:0 10px;height:28px;
-  display:flex;align-items:center;cursor:default;
-  font-size:13px;border-radius:4px;
-  transition:background var(--transition);
-}
-.menu-item:hover{background:rgba(0,0,0,0.07);}
-.menubar-right{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--muted);}
-.menu-icons{display:flex;align-items:center;gap:11px;}
-.mi{
-  display:flex;align-items:center;justify-content:center;
-  width:16px;height:16px;
-  color:var(--text);
-  opacity:0.85;
-}
-.mi svg{width:100%;height:100%;display:block;}
-.mi-siri{width:15px;height:15px;}
-#clock{font-size:12px;color:var(--text);min-width:160px;text-align:right;}
+/* Menu bar */
+.menubar{position:fixed;top:0;left:0;right:0;height:28px;background:var(--menubar-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:0.5px solid rgba(0,0,0,0.12);display:flex;align-items:center;padding:0 14px;justify-content:space-between;z-index:1000;font-size:12.5px}
+.menubar-left,.menubar-right,.menu-icons{display:flex;align-items:center}
+.apple-logo{width:14px;height:16px;margin-right:14px;color:var(--text)}
+.apple-logo svg,.mi svg{width:100%;height:100%;display:block}
+.menu-brand{font-weight:600;margin-right:18px}
+.menu-item{padding:0 10px;height:28px;display:flex;align-items:center;font-size:13px;border-radius:4px;transition:background var(--transition)}
+.menu-item:hover{background:rgba(0,0,0,0.07)}
+.menubar-right{gap:14px;font-size:12px}
+.menu-icons{gap:11px}
+.mi{display:flex;width:16px;height:16px;opacity:0.85}
+#clock{min-width:160px;text-align:right}
 
-/* ── DESKTOP ── */
-.desktop{
-  position:fixed;
-  top:28px;left:0;right:0;
-  bottom:0;
-  z-index:1;
-  overflow:hidden;
-}
+/* Desktop + icons */
+.desktop{position:fixed;top:28px;left:0;right:0;bottom:0;z-index:1;overflow:hidden}
+.desk-icon{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;width:80px;z-index:10}
+.desk-icon.dragging{z-index:500;opacity:0.85}
+.icon-img{width:60px;height:60px;display:flex;align-items:center;justify-content:center;font-size:44px;filter:drop-shadow(var(--shadow-icon));transition:transform 0.1s ease;pointer-events:none}
+.desk-icon:hover .icon-img{filter:drop-shadow(var(--shadow-icon)) brightness(1.08)}
+.desk-icon:active .icon-img{transform:scale(0.93)}
+.icon-img img,.dock-icon-img img,.pf-folder img,.file-item-icon img,.sidebar-icon img{width:100%;height:100%;object-fit:contain;display:block}
+.icon-label{font-size:12.5px;text-align:center;line-height:1.3;padding:1px 4px;max-width:80px;text-shadow:0 1px 2px rgba(255,255,255,0.6);pointer-events:none}
 
-/* ── DESKTOP ICONS (draggable) ── */
-.desk-icon{
-  position:absolute;
-  display:flex;flex-direction:column;align-items:center;
-  gap:4px;cursor:default;
-  width:80px;
-  z-index:10;
-  transition:filter var(--transition);
-}
-.desk-icon:hover .icon-img{filter:brightness(1.08);}
-.desk-icon.selected .icon-label{
-  background:#2c5c8a;color:#fff;border-radius:3px;
-}
-.desk-icon.dragging{z-index:500;opacity:0.85;}
-.icon-img{
-  width:60px;height:60px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:44px;
-  filter:drop-shadow(var(--shadow-icon));
-  transition:transform 0.1s ease;
-  pointer-events:none;
-}
-.icon-img img{
-  width:100%;height:100%;
-  object-fit:contain;
-  display:block;
-  min-width:0;min-height:0;
-}
-.desk-icon:active .icon-img{transform:scale(0.93);}
-.icon-label{
-  font-size:12.5px;color:var(--text);
-  text-align:center;line-height:1.3;
-  padding:1px 4px;
-  max-width:80px;
-  text-shadow:0 1px 2px rgba(255,255,255,0.6);
-  pointer-events:none;
-}
+/* Sticky note */
+.sticky{position:absolute;top:48px;left:20px;width:250px;background:linear-gradient(175deg,#fdf3a0,#f6e685);border:0.5px solid rgba(180,160,50,0.32);border-radius:2px 8px 8px 2px;padding:14px 14px 16px;box-shadow:2px 3px 12px rgba(0,0,0,0.12),0 1px 0 rgba(255,255,255,0.5) inset;z-index:10;font-size:14px;line-height:1.65;color:#2c2a00;transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s ease;transform-origin:8% 12%}
+.sticky:hover{transform:scale(1.06) rotate(-3deg);box-shadow:6px 12px 26px rgba(0,0,0,0.2),0 1px 0 rgba(255,255,255,0.5) inset}
+.sticky.dragging{transition:none}
+.sticky-title{font-weight:700;margin-bottom:8px}
+.sticky-item{display:block}
+.sticky-item.done{text-decoration:line-through;color:#736e00}
 
-/* ── STICKY NOTE ── */
-.sticky{
-  position:absolute;
-  top:48px;left:20px;
-  width:250px;
-  background:linear-gradient(175deg,#fdf3a0,#f6e685);
-  border:0.5px solid rgba(180,160,50,0.32);
-  border-radius:2px 8px 8px 2px;
-  padding:14px 14px 16px;
-  box-shadow:2px 3px 12px rgba(0,0,0,0.12),0 1px 0 rgba(255,255,255,0.5) inset;
-  z-index:10;
-  cursor:default;
-  font-size:14px;
-  line-height:1.65;
-  transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s ease;
-  transform-origin:8% 12%;
-}
-.sticky:hover{
-  transform:scale(1.06) rotate(-3deg);
-  box-shadow:6px 12px 26px rgba(0,0,0,0.2),0 1px 0 rgba(255,255,255,0.5) inset;
-}
-.sticky.dragging{transition:none;}
-.sticky-title{font-weight:700;font-size:14px;margin-bottom:8px;color:#2c2a00;}
-.sticky-item{color:#2c2a00;display:block;}
-.sticky-item.done{text-decoration:line-through;color:#736e00;}
+/* Windows */
+.win-overlay{position:fixed;inset:0;z-index:800;pointer-events:none}
+.window{position:absolute;background:var(--win-bg);border-radius:var(--radius-win);box-shadow:var(--shadow-win);min-width:360px;min-height:340px;display:flex;flex-direction:column;overflow:hidden;pointer-events:all;animation:winOpen 0.22s cubic-bezier(0.34,1.46,0.64,1) forwards}
+.window.closing{animation:winClose 0.16s ease forwards}
+@keyframes winOpen{from{opacity:0;transform:scale(0.88)}to{opacity:1;transform:scale(1)}}
+@keyframes winClose{to{opacity:0;transform:scale(0.92)}}
+.win-chrome{height:40px;min-height:40px;background:var(--win-chrome);border-bottom:0.5px solid rgba(0,0,0,0.1);display:flex;align-items:center;padding:0 14px;gap:8px;position:relative}
+.win-btn{width:12px;height:12px;border-radius:50%;border:0.5px solid rgba(0,0,0,0.2);cursor:pointer;position:relative}
+.win-btn:hover{filter:brightness(0.88)}
+.win-btn-close{background:#ff5f57}
+.win-btn-min{background:#febc2e}
+.win-btn-max{background:#28c840}
+.win-btn-close::before,.win-btn-close::after{content:'';position:absolute;top:50%;left:50%;width:6px;height:0.5px;margin:-0.25px 0 0 -3px;background:rgba(0,0,0,0.4);opacity:0;transition:opacity 0.1s}
+.win-btn-close::before{transform:rotate(45deg)}
+.win-btn-close::after{transform:rotate(-45deg)}
+.win-btn-close:hover::before,.win-btn-close:hover::after{opacity:1}
+.win-title{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap;pointer-events:none}
+.win-body{flex:1;overflow-y:auto;padding:24px}
+.win-body-flush{flex:1;overflow:hidden;display:flex;flex-direction:column}
 
-/* ── WINDOWS ── */
-.win-overlay{
-  position:fixed;inset:0;z-index:800;
-  display:none;pointer-events:none;
-}
-.win-overlay.has-windows{display:block;}
+/* Finder layout */
+.win-finder{display:flex;flex:1;overflow:hidden}
+.win-sidebar{width:160px;min-width:160px;background:#e8e5e0;border-right:0.5px solid rgba(0,0,0,0.1);padding:12px 0;display:flex;flex-direction:column;gap:2px}
+.sidebar-section{font-size:10.5px;font-weight:600;color:var(--faint);padding:6px 14px 2px;letter-spacing:0.06em;text-transform:uppercase}
+.sidebar-item{font-size:12.5px;color:var(--muted);padding:5px 14px;display:flex;align-items:center;gap:7px;border-radius:5px;margin:0 4px}
+.sidebar-item:hover{background:rgba(0,0,0,0.07)}
+.sidebar-item.active{background:rgba(44,92,138,0.15);color:var(--accent)}
+.sidebar-icon{width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.win-content{flex:1;overflow-y:auto;padding:20px}
+.win-body::-webkit-scrollbar,.win-content::-webkit-scrollbar,.txt-viewer::-webkit-scrollbar{width:6px}
+.win-body::-webkit-scrollbar-thumb,.win-content::-webkit-scrollbar-thumb,.txt-viewer::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.15);border-radius:3px}
+.file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}
+.file-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:6px;cursor:pointer}
+.file-item:hover{background:rgba(0,0,0,0.06)}
+.file-item-icon{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:36px;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.15))}
+.file-item-name{font-size:12px;text-align:center;line-height:1.3;max-width:88px}
 
-.window{
-  position:absolute;
-  background:var(--win-bg);
-  border-radius:var(--radius-win);
-  box-shadow:var(--shadow-win);
-  min-width:520px;min-height:340px;
-  display:flex;flex-direction:column;
-  overflow:hidden;
-  pointer-events:all;
-  transform-origin:center center;
-  animation:winOpen 0.22s cubic-bezier(0.34,1.46,0.64,1) forwards;
-}
-@keyframes winOpen{
-  from{opacity:0;transform:scale(0.88);}
-  to{opacity:1;transform:scale(1);}
-}
-.window.closing{
-  animation:winClose 0.16s ease forwards;
-}
-@keyframes winClose{
-  to{opacity:0;transform:scale(0.92);}
-}
+/* Project windows */
+.project-header{padding:18px 24px 14px;border-bottom:0.5px solid rgba(0,0,0,0.1)}
+.project-header h2{font-size:15px;font-weight:700;margin-bottom:2px}
+.project-header p{font-size:12.5px;color:var(--muted)}
+.project-files{display:flex;flex-wrap:wrap;gap:36px;padding:32px 28px;flex:1;overflow-y:auto;align-content:flex-start}
+.project-file{display:flex;flex-direction:column;align-items:center;gap:8px;width:110px;cursor:pointer}
+.project-file:hover{opacity:0.82}
+.project-file-name{font-size:13.5px;text-align:center;line-height:1.3}
+.pf-folder{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:36px;filter:drop-shadow(0 3px 6px rgba(0,0,0,0.18))}
+.pf-txt{width:46px;height:58px;background:#fdfdfc;border-radius:2px 9px 2px 2px;box-shadow:0 2px 7px rgba(0,0,0,0.16);position:relative;display:flex;flex-direction:column;padding:8px 6px;gap:4px}
+.pf-txt span{display:block;height:2px;background:#dcd8d0;border-radius:1px}
+.pf-txt span:nth-child(1){width:75%}
+.pf-txt span:nth-child(2){width:95%}
+.pf-txt span:nth-child(3){width:60%}
+.pf-txt::after{content:'';position:absolute;top:0;right:0;border-width:0 9px 9px 0;border-style:solid;border-color:transparent #e5e1d9 transparent transparent}
+.pf-thumb{position:absolute;bottom:5px;right:4px;width:13px;height:13px;border-radius:2px;background:linear-gradient(135deg,#e8895f,#c9503a)}
+.txt-viewer{padding:26px 30px;font-size:15px;line-height:1.75;white-space:pre-wrap;overflow-y:auto;flex:1;min-height:0}
+.photo-placeholder{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(160deg,#e4e1db,#cfccc4)}
+.photo-placeholder-icon{font-size:64px;opacity:0.55}
+.photo-placeholder-text{font-size:13px;color:var(--muted);font-weight:500}
 
-/* Window chrome / title bar */
-.win-chrome{
-  height:40px;min-height:40px;
-  background:var(--win-chrome);
-  border-bottom:0.5px solid rgba(0,0,0,0.1);
-  display:flex;align-items:center;
-  padding:0 14px;
-  gap:8px;
-  cursor:default;
-  flex-shrink:0;
-  position:relative;
-  border-radius:var(--radius-win) var(--radius-win) 0 0;
-}
-.win-btn{
-  width:12px;height:12px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  border:0.5px solid rgba(0,0,0,0.2);
-  cursor:pointer;flex-shrink:0;
-  position:relative;font-size:0;
-  transition:filter 0.1s;
-}
-.win-btn:hover{filter:brightness(0.88);}
-.win-btn-close{background:#ff5f57;border-color:#e0443e;}
-.win-btn-min  {background:#febc2e;border-color:#d4a017;}
-.win-btn-max  {background:#28c840;border-color:#1aab29;}
-.win-btn-close::before,.win-btn-close::after{
-  content:'';position:absolute;
-  width:6px;height:0.5px;
-  background:rgba(0,0,0,0.4);
-  border-radius:1px;
-  opacity:0;transition:opacity 0.1s;
-}
-.win-btn-close::before{transform:rotate(45deg);}
-.win-btn-close::after{transform:rotate(-45deg);}
-.win-btn-close:hover::before,.win-btn-close:hover::after{opacity:1;}
+/* Page-style windows (resume, contact) */
+.win-page{padding:28px 32px}
+.win-page h1{font-family:'Instrument Serif',serif;font-size:32px;font-style:italic;margin-bottom:12px;line-height:1.15}
+.win-page h2{font-size:15px;font-weight:600;margin:20px 0 8px}
+.win-page p{font-size:15px;line-height:1.75;color:var(--muted);margin-bottom:8px}
+.skill-grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.skill-chip{font-size:11.5px;padding:4px 10px;border-radius:6px;background:#ddd9d2;color:var(--muted)}
+.contact-row{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.contact-link{font-size:13.5px;color:var(--accent);text-decoration:none}
+.contact-link:hover{text-decoration:underline}
 
-.win-title{
-  position:absolute;left:50%;transform:translateX(-50%);
-  font-size:13px;font-weight:500;color:var(--muted);
-  white-space:nowrap;pointer-events:none;
-}
-/* win-toolbar removed */
+/* Resources */
+.resource-group{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint);margin:14px 0 8px}
+.resource-group:first-child{margin-top:0}
+.resource-list{display:flex;flex-direction:column;gap:8px}
+.resource-row{display:flex;align-items:center;gap:12px;background:#eceae6;border-radius:8px;padding:10px 14px;border:0.5px solid rgba(0,0,0,0.07)}
+.resource-row-icon{font-size:22px;flex-shrink:0}
+.rname{font-size:14px;font-weight:500;margin:0!important;color:var(--text)!important}
+.rdesc{font-size:12.5px!important;color:var(--faint)!important;margin:0!important}
 
-/* Window content */
-.win-body{
-  flex:1;overflow-y:auto;overflow-x:hidden;
-  padding:24px;
-  display:flex;flex-direction:column;gap:16px;
-}
-.win-body::-webkit-scrollbar{width:6px;}
-.win-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.15);border-radius:3px;}
-.win-body-flush{
-  flex:1;overflow:hidden;
-  display:flex;flex-direction:column;
-}
+/* Archive */
+.archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.archive-cell{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;border:0.5px dashed rgba(0,0,0,0.15);background:#e8e5e0;cursor:pointer;transition:background 0.15s,transform 0.15s;position:relative;overflow:hidden}
+.archive-cell:hover{background:#ddd9d2;transform:scale(1.03)}
+.archive-cell img{width:100%;height:100%;object-fit:cover}
+.archive-cell span{font-size:11px;color:var(--faint);padding:0 8px;text-align:center}
+.archive-video-badge{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,0.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;pointer-events:none}
 
-/* Finder-style sidebar + content */
-.win-finder{display:flex;flex:1;overflow:hidden;}
-.win-sidebar{
-  width:160px;min-width:160px;
-  background:#e8e5e0;
-  border-right:0.5px solid rgba(0,0,0,0.1);
-  padding:12px 0;display:flex;flex-direction:column;gap:2px;
-}
-.sidebar-section{font-size:10.5px;font-weight:600;color:var(--faint);padding:6px 14px 2px;letter-spacing:0.06em;text-transform:uppercase;}
-.sidebar-item{
-  font-size:12.5px;color:var(--muted);
-  padding:5px 14px;cursor:default;
-  display:flex;align-items:center;gap:7px;
-  border-radius:5px;margin:0 4px;
-  transition:background 0.1s;
-}
-.sidebar-item:hover{background:rgba(0,0,0,0.07);}
-.sidebar-item.active{background:rgba(44,92,138,0.15);color:var(--accent);}
-.sidebar-icon{
-  font-size:13px;
-  width:15px;height:15px;
-  display:inline-flex;align-items:center;justify-content:center;
-  flex-shrink:0;
-  overflow:hidden;
-}
-.sidebar-icon img{
-  width:100%;height:100%;
-  object-fit:contain;
-  display:block;
-  min-width:0;min-height:0;
-}
-.win-content{flex:1;overflow-y:auto;padding:20px;}
-.win-content::-webkit-scrollbar{width:6px;}
-.win-content::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.12);border-radius:3px;}
+/* Dock */
+.dock-wrap{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:900}
+.dock{background:var(--dock-bg);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border:0.5px solid rgba(255,255,255,0.65);border-bottom-color:rgba(0,0,0,0.1);border-radius:20px;padding:6px 12px 4px;display:flex;align-items:flex-end;gap:5px;box-shadow:0 0 0 0.5px rgba(0,0,0,0.07),0 8px 32px rgba(0,0,0,0.18),0 2px 8px rgba(0,0,0,0.08),inset 0 1px 0 rgba(255,255,255,0.55)}
+.dock-item{display:flex;flex-direction:column;align-items:center;position:relative;cursor:pointer;transition:transform var(--transition);padding-bottom:2px}
+.dock-item:hover{transform:translateY(-10px) scale(1.2)}
+.dock-item:hover .dock-tip{opacity:1;transform:translateX(-50%) translateY(0)}
+.dock-icon-img{width:52px;height:52px}
+.dock-icon-img img{pointer-events:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.2))}
+.dock-dot{width:4px;height:4px;border-radius:50%;background:rgba(0,0,0,0.45);margin-top:2px;opacity:0;transition:opacity var(--transition)}
+.dock-item.open .dock-dot{opacity:1}
+.dock-divider{width:0.5px;height:42px;margin:0 3px 6px;background:rgba(0,0,0,0.18)}
+.dock-tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);background:rgba(30,30,30,0.82);color:#fff;font-size:11.5px;font-weight:500;padding:3px 9px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 0.14s,transform 0.14s}
 
-/* Files inside window */
-.file-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(90px,1fr));
-  gap:8px;
-}
-.file-item{
-  display:flex;flex-direction:column;align-items:center;gap:4px;
-  padding:8px 4px;border-radius:6px;cursor:default;
-  transition:background 0.12s;
-}
-.file-item:hover{background:rgba(0,0,0,0.06);}
-.file-item-icon{
-  width:36px;height:36px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:36px;line-height:1;
-  filter:drop-shadow(0 2px 4px rgba(0,0,0,0.15));
-}
-.file-item-icon img{
-  width:100%;height:100%;
-  object-fit:contain;
-  display:block;
-  min-width:0;min-height:0;
-}
-.file-item-name{font-size:12px;color:var(--text);text-align:center;line-height:1.3;max-width:88px;}
+/* Contact form */
+.win-form{display:flex;flex-direction:column;gap:10px}
+.form-label{font-size:12px;font-weight:500;color:var(--muted);display:block;margin-bottom:4px}
+.form-input,.form-textarea{width:100%;padding:9px 12px;border:0.5px solid rgba(0,0,0,0.2);border-radius:7px;font-size:13.5px;font-family:inherit;background:rgba(255,255,255,0.8);color:var(--text);outline:none;transition:border-color var(--transition),box-shadow var(--transition)}
+.form-input:focus,.form-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(44,92,138,0.1)}
+.form-textarea{height:90px;resize:vertical}
+.form-btn{align-self:flex-start;background:var(--accent);color:#fff;border:none;padding:9px 20px;border-radius:7px;font-size:13px;font-family:inherit;font-weight:500;cursor:pointer;transition:opacity var(--transition)}
+.form-btn:hover{opacity:0.85}
 
-/* ── PROJECT WINDOW (folder-style file view) ── */
-.project-header{
-  padding:18px 24px 14px;
-  border-bottom:0.5px solid rgba(0,0,0,0.1);
-  flex-shrink:0;
-}
-.project-header h2{font-size:15px;font-weight:700;color:var(--text);margin-bottom:2px;}
-.project-header p{font-size:12.5px;color:var(--muted);}
-.project-files{
-  display:flex;flex-wrap:wrap;gap:36px;
-  padding:32px 28px;
-  flex:1;overflow-y:auto;min-height:0;
-  align-content:flex-start;
-}
-.project-file{
-  display:flex;flex-direction:column;align-items:center;gap:8px;
-  width:110px;cursor:pointer;
-}
-.project-file:hover{opacity:0.82;}
-.project-file-name{font-size:13.5px;color:var(--text);text-align:center;line-height:1.3;}
+/* Hero text */
+.hero-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);text-align:center;pointer-events:none;z-index:2}
+.hero-sub{font-size:22px;margin-bottom:6px}
+.hero-main{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(72px,10vw,128px);line-height:0.95;letter-spacing:-0.02em}
+.letter{display:inline-block;transition:transform 0.16s cubic-bezier(0.22,1,0.36,1),color 0.18s ease;transform-origin:center bottom;will-change:transform}
 
-.pf-folder{
-  width:36px;height:36px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:36px;line-height:1;
-  filter:drop-shadow(0 3px 6px rgba(0,0,0,0.18));
-}
-.pf-folder img{
-  width:100%;height:100%;
-  object-fit:contain;
-  display:block;
-  min-width:0;min-height:0;
-}
-
-.pf-video{
-  width:58px;height:58px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#4d4d4d,#161616 72%);
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 3px 8px rgba(0,0,0,0.28);
-}
-.pf-video::after{
-  content:'';
-  border-top:9px solid transparent;
-  border-bottom:9px solid transparent;
-  border-left:14px solid #5fc9e8;
-  margin-left:4px;
-}
-
-.pf-txt{
-  width:46px;height:58px;background:#fdfdfc;
-  border-radius:2px 9px 2px 2px;
-  box-shadow:0 2px 7px rgba(0,0,0,0.16);
-  position:relative;display:flex;flex-direction:column;
-  padding:8px 6px;gap:4px;
-}
-.pf-txt span{display:block;height:2px;background:#dcd8d0;border-radius:1px;}
-.pf-txt span:nth-child(1){width:75%;}
-.pf-txt span:nth-child(2){width:95%;}
-.pf-txt span:nth-child(3){width:60%;}
-.pf-txt::after{
-  content:'';position:absolute;top:0;right:0;
-  border-width:0 9px 9px 0;border-style:solid;
-  border-color:transparent #e5e1d9 transparent transparent;
-}
-.pf-thumb{
-  position:absolute;bottom:5px;right:4px;
-  width:13px;height:13px;border-radius:2px;
-  background:linear-gradient(135deg,#e8895f,#c9503a);
-}
-
-/* Text-file viewer window */
-.txt-viewer{
-  padding:26px 30px;font-size:15px;line-height:1.75;
-  color:var(--text);white-space:pre-wrap;
-  overflow-y:auto;flex:1;min-height:0;
-}
-.photo-placeholder{
-  flex:1;min-height:0;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  background:linear-gradient(160deg,#e4e1db,#cfccc4);
-}
-.photo-placeholder-icon{font-size:64px;opacity:0.55;}
-.photo-placeholder-text{font-size:13px;color:var(--muted);font-weight:500;}
-.txt-viewer::-webkit-scrollbar{width:6px;}
-.txt-viewer::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.12);border-radius:3px;}
-
-/* About / page content inside windows */
-.win-page{padding:28px 32px;}
-.win-page h1{
-  font-family:'Instrument Serif',serif;
-  font-size:32px;font-style:italic;
-  margin-bottom:12px;line-height:1.15;
-}
-.win-page h2{font-size:15px;font-weight:600;margin-bottom:8px;margin-top:20px;color:var(--text);}
-.win-page p{font-size:15px;line-height:1.75;color:var(--muted);margin-bottom:8px;}
-.win-page .tag-row{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0;}
-.win-tag{font-size:11.5px;padding:4px 10px;border-radius:20px;background:#e8e5e0;color:var(--muted);border:0.5px solid rgba(0,0,0,0.1);}
-.skill-grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}
-.skill-chip{font-size:11.5px;padding:4px 10px;border-radius:6px;background:#ddd9d2;color:var(--muted);}
-.contact-row{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
-.contact-link{font-size:13.5px;color:var(--accent);text-decoration:none;}
-.contact-link:hover{text-decoration:underline;}
-
-/* Resources page */
-.resource-list{display:flex;flex-direction:column;gap:8px;margin-top:6px;}
-.resource-row{
-  display:flex;align-items:center;gap:12px;
-  background:#eceae6;border-radius:8px;
-  padding:10px 14px;
-  border:0.5px solid rgba(0,0,0,0.07);
-}
-.resource-row-icon{font-size:22px;flex-shrink:0;}
-.resource-row-text .rname{font-size:14px;font-weight:500;color:var(--text);}
-.resource-row-text .rdesc{font-size:12.5px;color:var(--faint);}
-
-/* Archive grid */
-.archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-.archive-cell{
-  aspect-ratio:1;border-radius:8px;
-  display:flex;align-items:center;justify-content:center;
-  font-family:'Instrument Serif',serif;font-size:22px;font-style:italic;
-  color:rgba(0,0,0,0.35);border:0.5px dashed rgba(0,0,0,0.15);
-  background:#e8e5e0;
-  cursor:pointer;
-  transition:background 0.15s,transform 0.15s;
-  position:relative;
-  overflow:hidden;
-}
-.archive-cell:hover{background:#ddd9d2;transform:scale(1.03);}
-.archive-cell img{width:100%;height:100%;object-fit:cover;}
-.archive-cell span{font-size:11px;font-style:normal;font-family:'Inter',sans-serif;color:var(--faint);padding:0 8px;text-align:center;}
-.archive-video-badge{
-  position:absolute;top:6px;right:6px;
-  width:22px;height:22px;border-radius:50%;
-  background:rgba(0,0,0,0.55);color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  font-size:10px;
-  pointer-events:none;
-}
-
-/* ── DOCK ── */
-.dock-wrap{
-  position:fixed;bottom:12px;left:50%;transform:translateX(-50%);
-  z-index:900;display:flex;flex-direction:column;align-items:center;gap:4px;
-}
-.dock{
-  background:var(--dock-bg);
-  backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
-  border:0.5px solid rgba(255,255,255,0.65);
-  border-bottom-color:rgba(0,0,0,0.1);
-  border-radius:20px;
-  padding:6px 12px 4px;
-  display:flex;align-items:flex-end;gap:5px;
-  box-shadow:0 0 0 0.5px rgba(0,0,0,0.07),0 8px 32px rgba(0,0,0,0.18),0 2px 8px rgba(0,0,0,0.08),inset 0 1px 0 rgba(255,255,255,0.55);
-}
-.dock-item{
-  display:flex;flex-direction:column;align-items:center;
-  position:relative;cursor:pointer;
-  transition:transform var(--transition);
-  padding-bottom:2px;
-}
-.dock-item:hover{transform:translateY(-10px) scale(1.2);}
-.dock-item:hover .dock-tip{opacity:1;transform:translateX(-50%) translateY(0);}
-.dock-icon-img{
-  width:52px;height:52px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:26px;
-  transition:transform var(--transition);
-}
-.dock-icon-img img{
-  width:100%;height:100%;
-  object-fit:contain;
-  pointer-events:none;
-  filter:drop-shadow(0 2px 6px rgba(0,0,0,0.2));
-}
-.dock-dot{
-  width:4px;height:4px;border-radius:50%;
-  background:rgba(0,0,0,0.45);
-  margin-top:2px;
-  opacity:0;transition:opacity var(--transition);
-}
-.dock-item.open .dock-dot{opacity:1;}
-.dock-divider{
-  width:0.5px;height:42px;margin:0 3px 6px;
-  background:rgba(0,0,0,0.18);border-radius:1px;
-}
-.dock-tip{
-  position:absolute;bottom:calc(100% + 8px);left:50%;
-  transform:translateX(-50%) translateY(4px);
-  background:rgba(30,30,30,0.82);color:#fff;
-  font-size:11.5px;font-weight:500;
-  padding:3px 9px;border-radius:6px;
-  white-space:nowrap;pointer-events:none;
-  opacity:0;transition:opacity 0.14s,transform 0.14s;
-  backdrop-filter:blur(4px);
-}
-.dock-tip::after{
-  content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);
-  border:4px solid transparent;border-top-color:rgba(30,30,30,0.82);
-}
-
-/* ── FORM ── */
-.win-form{display:flex;flex-direction:column;gap:10px;}
-.form-label{font-size:12px;font-weight:500;color:var(--muted);display:block;margin-bottom:4px;}
-.form-input,.form-textarea{
-  width:100%;padding:9px 12px;
-  border:0.5px solid rgba(0,0,0,0.2);
-  border-radius:7px;font-size:13.5px;font-family:inherit;
-  background:rgba(255,255,255,0.8);color:var(--text);
-  outline:none;transition:border-color var(--transition),box-shadow var(--transition);
-}
-.form-input:focus,.form-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(44,92,138,0.1);}
-.form-textarea{height:90px;resize:vertical;}
-.form-btn{
-  align-self:flex-start;
-  background:var(--accent);color:#fff;border:none;
-  padding:9px 20px;border-radius:7px;font-size:13px;font-family:inherit;
-  font-weight:500;cursor:pointer;transition:opacity var(--transition);
-}
-.form-btn:hover{opacity:0.85;}
-
-/* z-index management for stacking */
-.window.focused{z-index:700;}
-
-/* ── HERO TEXT — letter-by-letter hover ── */
-.hero-text{
-  position:absolute;
-  top:50%;left:50%;
-  transform:translate(-50%,-52%);
-  text-align:center;
-  pointer-events:none;
-  z-index:2;
-}
-.hero-sub{
-  font-size:22px;color:var(--text);font-weight:400;
-  letter-spacing:0.01em;margin-bottom:6px;
-}
-.hero-main{
-  font-family:'Instrument Serif',serif;
-  font-style:italic;
-  font-size:clamp(72px,10vw,128px);
-  line-height:0.95;
-  color:var(--text);
-  letter-spacing:-0.02em;
-}
-.letter{
-  display:inline-block;
-  transition:
-    transform 0.16s cubic-bezier(0.22,1,0.36,1),
-    color 0.18s ease,
-    text-shadow 0.18s ease;
-  transform-origin:center bottom;
-  will-change:transform;
-}
-
-@media(prefers-reduced-motion:reduce){
-  *{animation-duration:0.01ms!important;transition-duration:0.01ms!important;}
-}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
 </style>
 </head>
 <body>
 
-<div class="desktop-grid"></div>
+<div class="desktop-bg"></div>
 
-<!-- MENU BAR -->
 <header class="menubar">
   <div class="menubar-left">
     <span class="apple-logo" aria-hidden="true">
@@ -584,35 +197,19 @@ body{
     <span class="menu-item" onclick="openWindow('resume')">Resume</span>
   </div>
   <div class="menubar-right">
-    <div class="menu-icons">
-      <span class="mi" title="Control Centre" aria-hidden="true">
-        <svg viewBox="0 0 18 18" fill="none"><rect x="1" y="3" width="16" height="4.4" rx="2.2" fill="currentColor" opacity="0.16"/><circle cx="12" cy="5.2" r="2.6" fill="currentColor"/><rect x="1" y="10.6" width="16" height="4.4" rx="2.2" fill="currentColor" opacity="0.16"/><circle cx="6" cy="12.8" r="2.6" fill="currentColor"/></svg>
-      </span>
-      <span class="mi" title="Battery" aria-hidden="true">
-        <svg viewBox="0 0 26 13" fill="none"><rect x="0.75" y="0.75" width="21.5" height="11.5" rx="2.75" stroke="currentColor" stroke-width="1.1" opacity="0.5"/><rect x="2.3" y="2.3" width="16" height="8.4" rx="1.4" fill="currentColor"/><rect x="23.2" y="4" width="1.8" height="5" rx="0.9" fill="currentColor" opacity="0.5"/></svg>
-      </span>
-      <span class="mi" title="Wi-Fi" aria-hidden="true">
-        <svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 10.6a1.15 1.15 0 100-2.3 1.15 1.15 0 000 2.3z"/><path d="M8 6.1c1.5 0 2.9.6 3.9 1.6l1.3-1.3C11.8 5 10 4.2 8 4.2S4.2 5 2.8 6.4l1.3 1.3C5.1 6.7 6.5 6.1 8 6.1z"/><path d="M8 2.1c2.6 0 5 1 6.8 2.8l1.3-1.3C13.9 1.4 11 0.1 8 0.1S2.1 1.4 0 3.6l1.3 1.3C3.1 3.1 5.4 2.1 8 2.1z" opacity="0.55"/></svg>
-      </span>
-      <span class="mi" title="Spotlight Search" aria-hidden="true">
-        <svg viewBox="0 0 15 15" fill="none"><circle cx="6.2" cy="6.2" r="4.7" stroke="currentColor" stroke-width="1.4"/><line x1="9.6" y1="9.6" x2="13.6" y2="13.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-      </span>
-      <span class="mi" title="Screen Mirroring" aria-hidden="true">
-        <svg viewBox="0 0 16 14" fill="none"><rect x="0.75" y="0.75" width="14.5" height="9.5" rx="1.4" stroke="currentColor" stroke-width="1.3"/><path d="M8 12.2l3 3H5l3-3z" fill="currentColor"/></svg>
-      </span>
-      <span class="mi mi-siri" title="Siri" aria-hidden="true">
-        <svg viewBox="0 0 16 16"><defs><linearGradient id="siriGrad" x1="0" y1="0" x2="16" y2="16"><stop offset="0%" stop-color="#3ea6ff"/><stop offset="35%" stop-color="#7c5cff"/><stop offset="65%" stop-color="#e05fd0"/><stop offset="100%" stop-color="#ff7a6e"/></linearGradient></defs><circle cx="8" cy="8" r="7.3" fill="url(#siriGrad)"/></svg>
-      </span>
+    <div class="menu-icons" aria-hidden="true">
+      <span class="mi"><svg viewBox="0 0 18 18" fill="none"><rect x="1" y="3" width="16" height="4.4" rx="2.2" fill="currentColor" opacity="0.16"/><circle cx="12" cy="5.2" r="2.6" fill="currentColor"/><rect x="1" y="10.6" width="16" height="4.4" rx="2.2" fill="currentColor" opacity="0.16"/><circle cx="6" cy="12.8" r="2.6" fill="currentColor"/></svg></span>
+      <span class="mi"><svg viewBox="0 0 26 13" fill="none"><rect x="0.75" y="0.75" width="21.5" height="11.5" rx="2.75" stroke="currentColor" stroke-width="1.1" opacity="0.5"/><rect x="2.3" y="2.3" width="16" height="8.4" rx="1.4" fill="currentColor"/><rect x="23.2" y="4" width="1.8" height="5" rx="0.9" fill="currentColor" opacity="0.5"/></svg></span>
+      <span class="mi"><svg viewBox="0 0 16 12" fill="currentColor"><path d="M8 10.6a1.15 1.15 0 100-2.3 1.15 1.15 0 000 2.3z"/><path d="M8 6.1c1.5 0 2.9.6 3.9 1.6l1.3-1.3C11.8 5 10 4.2 8 4.2S4.2 5 2.8 6.4l1.3 1.3C5.1 6.7 6.5 6.1 8 6.1z"/><path d="M8 2.1c2.6 0 5 1 6.8 2.8l1.3-1.3C13.9 1.4 11 0.1 8 0.1S2.1 1.4 0 3.6l1.3 1.3C3.1 3.1 5.4 2.1 8 2.1z" opacity="0.55"/></svg></span>
+      <span class="mi"><svg viewBox="0 0 15 15" fill="none"><circle cx="6.2" cy="6.2" r="4.7" stroke="currentColor" stroke-width="1.4"/><line x1="9.6" y1="9.6" x2="13.6" y2="13.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+      <span class="mi"><svg viewBox="0 0 16 16"><defs><linearGradient id="siriGrad" x1="0" y1="0" x2="16" y2="16"><stop offset="0%" stop-color="#3ea6ff"/><stop offset="35%" stop-color="#7c5cff"/><stop offset="65%" stop-color="#e05fd0"/><stop offset="100%" stop-color="#ff7a6e"/></linearGradient></defs><circle cx="8" cy="8" r="7.3" fill="url(#siriGrad)"/></svg></span>
     </div>
     <span id="clock"></span>
   </div>
 </header>
 
-<!-- DESKTOP -->
 <div class="desktop" id="desktop">
-
-  <!-- STICKY NOTE -->
-  <div class="sticky" id="sticky" data-drag="true">
+  <div class="sticky" data-drag>
     <div class="sticky-title">To do:</div>
     <span class="sticky-item">Land my dream job</span>
     <span class="sticky-item done">Drink water</span>
@@ -620,327 +217,91 @@ body{
     <span class="sticky-item">Finish portfolio without losing my mind</span>
   </div>
 
-  <!-- RESUME FILE — top right -->
-  <div class="desk-icon" id="icon-resume" style="left:65%;top:14%;" data-drag="true" data-open="resume">
+  <div class="desk-icon" style="left:65%;top:14%" data-drag data-open="resume">
     <div class="icon-img">📄</div>
     <div class="icon-label">Resume.pdf</div>
   </div>
-
-  <!-- ABOUT ME FOLDER — top right -->
-  <div class="desk-icon" id="icon-about" style="left:78%;top:26%;" data-drag="true" data-open="about-photo,about">
-    <div class="icon-img"><img src="notes-icon.png" style="width:100%;height:100%;object-fit:contain;"></div>
+  <div class="desk-icon" style="left:78%;top:26%" data-drag data-open="about-photo,about">
+    <div class="icon-img"><img src="notes-icon.png" alt=""></div>
     <div class="icon-label">About Me</div>
   </div>
-
-  <!-- PROJECT FOLDERS — bottom left -->
-  <div class="desk-icon" id="icon-p1" style="left:29%;top:36%;" data-drag="true" data-open="p1">
-    <div class="icon-img"><img src="icon-p1.png" style="width:100%;height:100%;object-fit:contain;"></div>
+  <div class="desk-icon" style="left:29%;top:36%" data-drag data-open="p1">
+    <div class="icon-img"><img src="icon-p1.png" alt=""></div>
     <div class="icon-label">The Trops</div>
   </div>
-  <div class="desk-icon" id="icon-p2" style="left:9%;top:50%;" data-drag="true" data-open="p2">
-    <div class="icon-img"><img src="icon-p2.png" style="width:100%;height:100%;object-fit:contain;"></div>
+  <div class="desk-icon" style="left:9%;top:50%" data-drag data-open="p2">
+    <div class="icon-img"><img src="icon-p2.png" alt=""></div>
     <div class="icon-label">Grammercy Global</div>
   </div>
-  <div class="desk-icon" id="icon-p3" style="left:24%;top:80%;" data-drag="true" data-open="p3">
-    <div class="icon-img"><img src="icon-p3.png" style="width:100%;height:100%;object-fit:contain;"></div>
-    <div class="icon-label">LPIE</div>
+  <div class="desk-icon" style="left:24%;top:80%" data-drag data-open="p3">
+    <div class="icon-img"><img src="icon-p3.png" alt=""></div>
+    <div class="icon-label">Repurpose</div>
   </div>
-
-  <!-- TRASH — bottom right -->
-  <div class="desk-icon" id="icon-trash" style="left:73%;top:78%;" data-drag="true">
-    <div class="icon-img"><img src="icon-trash.png" style="width:100%;height:100%;object-fit:contain;"></div>
+  <div class="desk-icon" style="left:73%;top:78%" data-drag>
+    <div class="icon-img"><img src="icon-trash.png" alt=""></div>
     <div class="icon-label">Trash</div>
   </div>
 
-  <!-- HERO TEXT -->
-  <div class="hero-text" id="heroText">
+  <div class="hero-text">
     <p class="hero-sub" data-split>welcome to my</p>
     <p class="hero-main" data-split>portfolio.</p>
   </div>
+</div>
 
-</div><!-- /desktop -->
-
-<!-- WINDOWS LAYER -->
 <div class="win-overlay" id="winOverlay"></div>
 
-<!-- DOCK -->
 <nav class="dock-wrap" aria-label="Navigation dock">
   <div class="dock">
-    <!-- Finder (decorative) -->
-    <div class="dock-item" onclick="openWindow('finder')">
-      <div class="dock-icon-img" style="background:none;"><img src="finder-icon.png" style="width:100%;height:100%;object-fit:contain;"></div>
-      <div class="dock-tip">Finder</div>
-      <div class="dock-dot"></div>
-    </div>
-
+    <div class="dock-item" onclick="openWindow('finder')"><div class="dock-icon-img"><img src="finder-icon.png" alt=""></div><div class="dock-tip">Finder</div><div class="dock-dot"></div></div>
     <div class="dock-divider"></div>
-
-    <!-- About -->
-    <div class="dock-item" id="dockbtn-about" onclick="openWindow('about-photo');openWindow('about')">
-      <div class="dock-icon-img" style="background:none;"><img src="notes-icon.png" style="width:100%;height:100%;object-fit:contain;"></div>
-      <div class="dock-tip">About Me</div>
-      <div class="dock-dot"></div>
-    </div>
-    <!-- Projects -->
-    <div class="dock-item" id="dockbtn-projects" onclick="openWindow('projects')">
-      <div class="dock-icon-img" style="background:none;"><img src="icon-p1.png" style="width:100%;height:100%;object-fit:contain;"></div>
-      <div class="dock-tip">Projects</div>
-      <div class="dock-dot"></div>
-    </div>
-    <!-- Archive -->
-    <div class="dock-item" id="dockbtn-archive" onclick="openWindow('archive')">
-      <div class="dock-icon-img" style="background:none;"><img src="photos-icon.png" style="width:100%;height:100%;object-fit:contain;"></div>
-      <div class="dock-tip">Archive</div>
-      <div class="dock-dot"></div>
-    </div>
-    <!-- Resources -->
-    <div class="dock-item" id="dockbtn-resources" onclick="openWindow('resources')">
-      <div class="dock-icon-img" style="background:none;"><img src="books-icon.png" style="width:100%;height:100%;object-fit:contain;"></div>
-      <div class="dock-tip">Resources</div>
-      <div class="dock-dot"></div>
-    </div>
-
+    <div class="dock-item" id="dockbtn-about" onclick="openWindow('about-photo');openWindow('about')"><div class="dock-icon-img"><img src="notes-icon.png" alt=""></div><div class="dock-tip">About Me</div><div class="dock-dot"></div></div>
+    <div class="dock-item" id="dockbtn-projects" onclick="openWindow('projects')"><div class="dock-icon-img"><img src="icon-p1.png" alt=""></div><div class="dock-tip">Projects</div><div class="dock-dot"></div></div>
+    <div class="dock-item" id="dockbtn-archive" onclick="openWindow('archive')"><div class="dock-icon-img"><img src="photos-icon.png" alt=""></div><div class="dock-tip">Archive</div><div class="dock-dot"></div></div>
+    <div class="dock-item" id="dockbtn-resources" onclick="openWindow('resources')"><div class="dock-icon-img"><img src="books-icon.png" alt=""></div><div class="dock-tip">Resources</div><div class="dock-dot"></div></div>
     <div class="dock-divider"></div>
-
-    <!-- Mail -->
-    <div class="dock-item" id="dockbtn-contact" onclick="openWindow('contact')">
-      <div class="dock-icon-img" style="background:none;"><img src="contacts-icon.png" style="width:100%;height:100%;object-fit:contain;"></div>
-      <div class="dock-tip">Contact</div>
-      <div class="dock-dot"></div>
-    </div>
-    <!-- Trash -->
-    <div class="dock-item">
-      <div class="dock-icon-img" style="background:none;"><img src="icon-trash.png" style="width:100%;height:100%;object-fit:contain;"></div>
-      <div class="dock-tip">Trash</div>
-      <div class="dock-dot"></div>
-    </div>
+    <div class="dock-item" id="dockbtn-contact" onclick="openWindow('contact')"><div class="dock-icon-img"><img src="contacts-icon.png" alt=""></div><div class="dock-tip">Contact</div><div class="dock-dot"></div></div>
+    <div class="dock-item"><div class="dock-icon-img"><img src="icon-trash.png" alt=""></div><div class="dock-tip">Trash</div><div class="dock-dot"></div></div>
   </div>
 </nav>
 
 <script>
-/* ═══════════════════════════════════════
-   HERO TEXT — split into hoverable letters
-═══════════════════════════════════════ */
-function splitIntoLetters(el){
-  const text=el.textContent;
-  el.innerHTML='';
-  for(const ch of text){
-    if(ch===' '){
-      el.appendChild(document.createTextNode(' '));
-    }else{
-      const span=document.createElement('span');
-      span.className='letter';
-      span.textContent=ch;
-      el.appendChild(span);
-    }
-  }
-}
-document.querySelectorAll('[data-split]').forEach(splitIntoLetters);
+/* ═══════════════════════════════════════════════════════════
+   1. YOUR CONTENT — edit this section to customise the site
+═══════════════════════════════════════════════════════════ */
 
-/* ═══════════════════════════════════════
-   HERO TEXT — cursor-radius magnetic effect
-   Letters smoothly scale up based on how
-   close the cursor is, with falloff — not
-   a discrete per-letter hover state.
-═══════════════════════════════════════ */
-(function(){
-  const heroSubLetters=document.querySelectorAll('.hero-sub .letter');
-  const heroMainLetters=document.querySelectorAll('.hero-main .letter');
-  if(heroSubLetters.length===0 && heroMainLetters.length===0)return;
-
-  // Tuning per text size — bigger text gets a bigger radius & gentler scale
-  const CONFIG_SUB ={radius:105, maxScale:1.5, maxLift:-8,  boldAt:0.55};
-  const CONFIG_MAIN={radius:170,maxScale:1.28,maxLift:-16, boldAt:0.5};
-
-  let mouseX=-9999,mouseY=-9999;
-  let rafPending=false;
-
-  function smoothstep(t){ return t*t*(3-2*t); }
-
-  function applyEffect(span,cfg){
-    const rect=span.getBoundingClientRect();
-    const cx=rect.left+rect.width/2;
-    const cy=rect.top+rect.height/2;
-    const dx=mouseX-cx, dy=mouseY-cy;
-    const dist=Math.sqrt(dx*dx+dy*dy);
-
-    if(dist<cfg.radius){
-      const t=smoothstep(1-dist/cfg.radius);
-      const scale=1+(cfg.maxScale-1)*t;
-      const lift=cfg.maxLift*t;
-      span.style.transform=`translateY(${lift.toFixed(2)}px) scale(${scale.toFixed(3)})`;
-      if(t>cfg.boldAt){
-        span.style.color='var(--accent)';
-      }else{
-        span.style.color='';
-      }
-    }else{
-      span.style.transform='';
-      span.style.color='';
-    }
-  }
-
-  function updateAll(){
-    rafPending=false;
-    heroSubLetters.forEach(s=>applyEffect(s,CONFIG_SUB));
-    heroMainLetters.forEach(s=>applyEffect(s,CONFIG_MAIN));
-  }
-
-  function requestUpdate(){
-    if(!rafPending){
-      rafPending=true;
-      requestAnimationFrame(updateAll);
-    }
-  }
-
-  window.addEventListener('mousemove',e=>{
-    mouseX=e.clientX;
-    mouseY=e.clientY;
-    requestUpdate();
-  });
-
-  window.addEventListener('mouseleave',()=>{
-    mouseX=-9999;mouseY=-9999;
-    requestUpdate();
-  });
-})();
-
-/* ═══════════════════════════════════════
-   CLOCK
-═══════════════════════════════════════ */
-function updateClock(){
-  const now=new Date();
-  const d=now.toLocaleDateString('en-GB',{weekday:'short',month:'short',day:'numeric'});
-  const t=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-  document.getElementById('clock').textContent=d+' '+t;
-}
-updateClock();setInterval(updateClock,15000);
-
-/* ═══════════════════════════════════════
-   DRAGGING + SINGLE-CLICK ACTIVATION
-   — icons & sticky note
-═══════════════════════════════════════ */
-let dragEl=null,dragOffX=0,dragOffY=0;
-const DRAG_THRESHOLD=5; // px of movement before it counts as a drag, not a click
-
-function beginDragFrom(startEvent,el){
-  // Convert right/bottom-positioned elements to left/top-positioned
-  if(el.style.right || el.style.bottom){
-    const desktop=document.getElementById('desktop');
-    const dr=desktop.getBoundingClientRect();
-    const rect=el.getBoundingClientRect();
-    el.style.left=(rect.left-dr.left)+'px';
-    el.style.top=(rect.top-dr.top)+'px';
-    el.style.right='';
-    el.style.bottom='';
-  }
-  dragEl=el;
-  el.classList.add('dragging');
-  const rect=el.getBoundingClientRect();
-  dragOffX=startEvent.clientX-rect.left;
-  dragOffY=startEvent.clientY-rect.top;
-}
-
-function onDrag(e){
-  if(!dragEl)return;
-  const desktop=document.getElementById('desktop');
-  const dr=desktop.getBoundingClientRect();
-  let x=e.clientX-dr.left-dragOffX;
-  let y=e.clientY-dr.top-dragOffY;
-  x=Math.max(0,Math.min(x,dr.width-dragEl.offsetWidth));
-  y=Math.max(0,Math.min(y,dr.height-dragEl.offsetHeight));
-  dragEl.style.left=x+'px';
-  dragEl.style.top=y+'px';
-}
-
-function endDrag(){
-  if(dragEl){dragEl.classList.remove('dragging');dragEl=null;}
-}
-
-// Attach drag + single-click-to-open to desktop icons & sticky note
-document.querySelectorAll('[data-drag="true"]').forEach(el=>{
-  el.addEventListener('mousedown',e=>{
-    if(e.button!==0)return;
-    const startX=e.clientX,startY=e.clientY;
-    let isDragging=false;
-
-    function onMove(ev){
-      if(!isDragging){
-        const dx=ev.clientX-startX,dy=ev.clientY-startY;
-        if(Math.abs(dx)>DRAG_THRESHOLD||Math.abs(dy)>DRAG_THRESHOLD){
-          isDragging=true;
-          beginDragFrom(e,el);
-        }
-      }
-      if(isDragging)onDrag(ev);
-    }
-    function onUp(){
-      document.removeEventListener('mousemove',onMove);
-      document.removeEventListener('mouseup',onUp);
-      if(isDragging){
-        endDrag();
-      }else{
-        // It was a click, not a drag — open whatever this icon points to
-        const openIds=el.dataset.open;
-        if(openIds){
-          openIds.split(',').forEach(id=>openWindow(id.trim()));
-        }
-      }
-    }
-    document.addEventListener('mousemove',onMove);
-    document.addEventListener('mouseup',onUp);
-    e.preventDefault();
-  });
-});
-
-/* ═══════════════════════════════════════
-   WINDOW SYSTEM
-═══════════════════════════════════════ */
-const overlay=document.getElementById('winOverlay');
-let zTop=600;
-let openWindows={};
-
-/* ═══════════════════════════════════════
-   PROJECT DATA — edit this to update your
-   internship folders' content and links
-═══════════════════════════════════════ */
-const PROJECTS={
-  p1:{
-    title:'The Trops',
-    subtitle:'Digital Marketing Internship',
-    archiveCategory:'trops',
-    extraFile:{
-      type:'doc',
-      url:'https://docs.google.com/your-trops-doc-link',
-      label:'trops-recap.doc'
-    },
-    tldr:`Event management, digital media editing, and content creation for The Trops.
+/* Internship folders (desktop icons + Projects window) */
+const PROJECTS = {
+  p1: {
+    title: 'The Trops',
+    subtitle: 'Marketing Management Internship',
+    icon: 'icon-p1.png', dot: 'green.png',
+    archiveCategory: 'trops',
+    extraFile: { type: 'doc', url: 'https://docs.google.com/your-trops-doc-link', label: 'trops-recap.doc' },
+    tldr: `Event management, digital media editing, and content creation for The Trops.
 
 Worked across live event coordination and content production — planning on-the-ground logistics while also shooting and editing photo/video content for the brand's social channels.
 
 Click the Archive icon to see photos and reels from this role, or open the recap doc for a full write-up.`
   },
-  p2:{
-    title:'Grammercy Global',
-    subtitle:'Online Marketing & Web Design Internship',
-    archiveCategory:'grammercy',
-    extraFile:{
-      type:'sheet',
-      url:'https://docs.google.com/spreadsheets/your-grammercy-sheet-link',
-      label:'grammercy-data.sheet'
-    },
-    tldr:`Formulating targeted ads, web management, and content creation for Grammercy Global.
+  p2: {
+    title: 'Grammercy Global',
+    subtitle: 'Online Marketing & Web Design Internship',
+    icon: 'icon-p2.png', dot: 'orange.png',
+    archiveCategory: 'grammercy',
+    extraFile: { type: 'sheet', url: 'https://docs.google.com/spreadsheets/your-grammercy-sheet-link', label: 'grammercy-data.sheet' },
+    tldr: `Formulating targeted ads, web management, and content creation for Grammercy Global.
 
 Focused on paid ad targeting and performance, ongoing website upkeep, and producing content to support marketing campaigns.
 
 Click the Archive icon to see visuals from this role, or open the data sheet for campaign performance details.`
   },
-  p3:{
-    title:'LPIE',
-    subtitle:'Social Media Marketing Internship',
-    archiveCategory:'lpie',
-    extraFile:null,
-    tldr:`Digital media management and content creation for LPIE.
+  p3: {
+    title: 'Repurpose',
+    subtitle: 'Social Media Marketing Internship',
+    icon: 'icon-p3.png', dot: 'blue.png',
+    archiveCategory: 'repurpose',
+    extraFile: null,
+    tldr: `Digital media management and content creation for Repurpose.
 
 Managed digital media output and produced content across formats, including short-form video for social platforms.
 
@@ -948,297 +309,262 @@ Click the Archive icon to see photos and reels from this role.`
   }
 };
 
+/* Archive sidebar tabs. "key" must match the "category" on items below. */
+const ARCHIVE_CATEGORIES = [
+  { key: 'trops',     label: 'The Trops',        icon: 'green.png' },
+  { key: 'grammercy', label: 'Grammercy Global', icon: 'orange.png' },
+  { key: 'repurpose', label: 'Repurpose',        icon: 'blue.png' },
+  { key: 'psych',     label: 'Psychology Club',  icon: 'purple.png' }
+];
 
-function openExternal(url){
-  window.open(url,'_blank','noopener');
+/* Archive items. Fields:
+   category : one of the keys above
+   type     : 'image' or 'video'
+   src      : image file, or a video file (.mp4) that plays inline
+   thumb    : (videos) cover image for the grid
+   embed    : (videos) an embeddable player URL (YouTube, Vimeo, Instagram, Drive)
+   link     : (videos) fallback — opens in a new tab if there's no src/embed
+   caption  : text shown on hover and as the window title
+   See the tutorial for examples of each. */
+const ARCHIVE_ITEMS = [
+  { category: 'trops', type: 'image', src: 'archive/trops/jill-platner.png', caption: 'The Trops — Image 1' },
+  { category: 'trops', type: 'video', src: '', thumb: '', embed: '', link: '', caption: 'The Trops — Reel 1' },
+  { category: 'trops', type: 'image', src: '', caption: 'The Trops — Image 2' },
+
+  { category: 'grammercy', type: 'image', src: '', caption: 'Grammercy Global — Image 1' },
+  { category: 'grammercy', type: 'image', src: '', caption: 'Grammercy Global — Image 2' },
+  { category: 'grammercy', type: 'image', src: '', caption: 'Grammercy Global — Image 3' },
+
+  { category: 'repurpose', type: 'image', src: '', caption: 'Repurpose — Image 1' },
+  { category: 'repurpose', type: 'video', src: '', thumb: '', embed: '', link: '', caption: 'Repurpose — Reel 1' },
+  { category: 'repurpose', type: 'image', src: '', caption: 'Repurpose — Image 2' },
+
+  { category: 'psych', type: 'image', src: '', caption: 'Psychology Club — Image 1' },
+  { category: 'psych', type: 'image', src: '', caption: 'Psychology Club — Image 2' },
+  { category: 'psych', type: 'image', src: '', caption: 'Psychology Club — Image 3' }
+];
+
+/* Resources window */
+const RESOURCES = [
+  { group: 'Typography',   mark: 'Gg', name: 'Google Fonts', desc: 'Free open-source typefaces' },
+  { group: 'Typography',   mark: 'Ar', name: 'Are.na',       desc: 'Visual research & moodboarding' },
+  { group: 'Typography',   mark: 'Ty', name: 'Typewolf',     desc: 'Font pairing inspiration' },
+  { group: 'Design Tools', mark: 'Fi', name: 'Figma',        desc: 'Interface design & prototyping' },
+  { group: 'Design Tools', mark: 'Cl', name: 'Coolors',      desc: 'Fast colour palette generator' },
+  { group: 'Design Tools', mark: 'Be', name: 'Behance',      desc: 'Portfolio inspiration' }
+];
+
+const ABOUT_TEXT = `Hi, I'm Zara!
+
+I am a marketing graduate from Baruch College with a minor in Psychology, interested in using consumer insights to develop effective, data-driven marketing strategies. Through internships in marketing, media, and emerging technology, I have gained experience in social media management, content creation, SEO, digital campaigns, market research, and event marketing.`;
+
+
+/* ═══════════════════════════════════════════════════════════
+   2. HELPERS
+═══════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const openExternal = url => window.open(url, '_blank', 'noopener');
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+
+/* Hero text: split into letters, then scale/lift letters near the cursor */
+document.querySelectorAll('[data-split]').forEach(el => {
+  const text = el.textContent;
+  el.textContent = '';
+  for (const ch of text) {
+    if (ch === ' ') { el.append(' '); continue; }
+    const s = document.createElement('span');
+    s.className = 'letter';
+    s.textContent = ch;
+    el.append(s);
+  }
+});
+
+(function heroEffect(){
+  const groups = [
+    { letters: document.querySelectorAll('.hero-sub .letter'),  radius: 105, maxScale: 1.5,  maxLift: -8,  colorAt: 0.55 },
+    { letters: document.querySelectorAll('.hero-main .letter'), radius: 170, maxScale: 1.28, maxLift: -16, colorAt: 0.5 }
+  ];
+  let mx = -9999, my = -9999, pending = false;
+  const smooth = t => t * t * (3 - 2 * t);
+
+  function update(){
+    pending = false;
+    groups.forEach(g => g.letters.forEach(span => {
+      const r = span.getBoundingClientRect();
+      const dist = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2));
+      if (dist < g.radius) {
+        const t = smooth(1 - dist / g.radius);
+        span.style.transform = `translateY(${(g.maxLift * t).toFixed(2)}px) scale(${(1 + (g.maxScale - 1) * t).toFixed(3)})`;
+        span.style.color = t > g.colorAt ? 'var(--accent)' : '';
+      } else {
+        span.style.transform = span.style.color = '';
+      }
+    }));
+  }
+  const request = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
+  window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; request(); });
+  window.addEventListener('mouseleave', () => { mx = my = -9999; request(); });
+})();
+
+/* Clock */
+function updateClock(){
+  const now = new Date();
+  $('clock').textContent =
+    now.toLocaleDateString('en-GB', { weekday: 'short', month: 'short', day: 'numeric' }) + ' ' +
+    now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 }
+updateClock();
+setInterval(updateClock, 15000);
+
+/* Drag desktop icons + sticky note; a click without movement opens data-open */
+document.querySelectorAll('[data-drag]').forEach(el => {
+  el.addEventListener('mousedown', e => {
+    if (e.button !== 0) return;
+    const startX = e.clientX, startY = e.clientY;
+    let dragging = false, offX = 0, offY = 0;
+
+    const move = ev => {
+      if (!dragging && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 5) {
+        dragging = true;
+        const r = el.getBoundingClientRect();
+        offX = startX - r.left;
+        offY = startY - r.top;
+        el.classList.add('dragging');
+      }
+      if (!dragging) return;
+      const d = $('desktop').getBoundingClientRect();
+      el.style.left = Math.max(0, Math.min(ev.clientX - d.left - offX, d.width - el.offsetWidth)) + 'px';
+      el.style.top  = Math.max(0, Math.min(ev.clientY - d.top - offY, d.height - el.offsetHeight)) + 'px';
+    };
+    const up = () => {
+      document.removeEventListener('mousemove', move);
+      document.removeEventListener('mouseup', up);
+      el.classList.remove('dragging');
+      if (!dragging && el.dataset.open) el.dataset.open.split(',').forEach(id => openWindow(id.trim()));
+    };
+    document.addEventListener('mousemove', move);
+    document.addEventListener('mouseup', up);
+    e.preventDefault();
+  });
+});
+
+
+/* ═══════════════════════════════════════════════════════════
+   3. WINDOW CONTENT BUILDERS
+═══════════════════════════════════════════════════════════ */
+const fileItem = (onclick, icon, name) =>
+  `<div class="file-item" onclick="${onclick}"><div class="file-item-icon">${icon}</div><div class="file-item-name">${name}</div></div>`;
+const img = src => `<img src="${src}" alt="">`;
+const emptyNote = msg => `<p style="padding:20px;color:var(--faint);font-size:13px;">${msg}</p>`;
 
 function renderProjectFiles(id){
-  const p=PROJECTS[id];
-  let extraHtml='';
-  if(p.extraFile){
-    const isSheet=p.extraFile.type==='sheet';
-    extraHtml=`
-      <div class="project-file" onclick="openExternal('${p.extraFile.url}')" title="Opens in a new tab">
-        <div class="pf-folder">${isSheet?'📊':'📄'}</div>
-        <div class="project-file-name">${p.extraFile.label}</div>
-      </div>`;
-  }
+  const p = PROJECTS[id];
+  const extra = p.extraFile ? `
+    <div class="project-file" onclick="openExternal('${esc(p.extraFile.url)}')" title="Opens in a new tab">
+      <div class="pf-folder">${p.extraFile.type === 'sheet' ? '📊' : '📄'}</div>
+      <div class="project-file-name">${p.extraFile.label}</div>
+    </div>` : '';
   return `
-    <div class="project-header">
-      <h2>${p.title}</h2>
-      <p>${p.subtitle}</p>
-    </div>
+    <div class="project-header"><h2>${p.title}</h2><p>${p.subtitle}</p></div>
     <div class="project-files">
       <div class="project-file" onclick="openArchiveTab('${p.archiveCategory}')" title="Opens the Archive app">
-        <div class="pf-folder"><img src="photos-icon.png" style="width:100%;height:100%;object-fit:contain;"></div>
+        <div class="pf-folder">${img('photos-icon.png')}</div>
         <div class="project-file-name">Archive</div>
       </div>
       <div class="project-file" onclick="openWindow('txt-${id}')" title="Opens project summary">
         <div class="pf-txt"><span></span><span></span><span></span><div class="pf-thumb"></div></div>
         <div class="project-file-name">TL;DR.txt</div>
       </div>
-      ${extraHtml}
+      ${extra}
     </div>`;
 }
 
-function renderTxtViewer(id){
-  const p=PROJECTS[id];
-  return `<div class="txt-viewer">${p.tldr}</div>`;
-}
-
-/* ═══════════════════════════════════════
-   ARCHIVE DATA — edit this to add your own
-   photos and videos, sorted by category.
-   type can be 'image' or 'video'.
-   For a video, either set "src" to a direct
-   video file URL (plays inline), or set
-   "instagramUrl" to link out to a Reel
-   (Instagram can't be embedded in a static
-   page, so those open in a new tab instead).
-═══════════════════════════════════════ */
-const ARCHIVE_ITEMS=[
-  {id:'trops1',category:'trops',type:'image',src:'',caption:'The Trops — Image 1'},
-  {id:'trops2',category:'trops',type:'video',src:'',instagramUrl:'',caption:'The Trops — Reel 1'},
-  {id:'trops3',category:'trops',type:'image',src:'',caption:'The Trops — Image 2'},
-
-  {id:'gram1',category:'grammercy',type:'image',src:'',caption:'Grammercy Global — Image 1'},
-  {id:'gram2',category:'grammercy',type:'image',src:'',caption:'Grammercy Global — Image 2'},
-  {id:'gram3',category:'grammercy',type:'image',src:'',caption:'Grammercy Global — Image 3'},
-
-  {id:'lpie1',category:'lpie',type:'image',src:'',caption:'LPIE — Image 1'},
-  {id:'lpie2',category:'lpie',type:'video',src:'',instagramUrl:'',caption:'LPIE — Reel 1'},
-  {id:'lpie3',category:'lpie',type:'image',src:'',caption:'LPIE — Image 2'},
-
-  {id:'psych1',category:'psych',type:'image',src:'',caption:'Psychology Club — Image 1'},
-  {id:'psych2',category:'psych',type:'image',src:'',caption:'Psychology Club — Image 2'},
-  {id:'psych3',category:'psych',type:'image',src:'',caption:'Psychology Club — Image 3'}
-];
-
 function renderArchiveGrid(category){
-  const items=category==='all' ? ARCHIVE_ITEMS : ARCHIVE_ITEMS.filter(i=>i.category===category);
-  if(items.length===0){
-    return `<p style="padding:20px;color:var(--faint);font-size:13px;">No items yet — add some to ARCHIVE_ITEMS in the script.</p>`;
-  }
-  return `<div class="archive-grid">
-    ${items.map(item=>`
-      <div class="archive-cell" onclick="openArchiveItem('${item.id}')" title="${item.caption}">
-        ${item.type==='video' ? '<div class="archive-video-badge">▶</div>' : ''}
-        ${item.src ? `<img src="${item.src}" alt="${item.caption}">` : `<span>${item.caption}</span>`}
-      </div>
-    `).join('')}
-  </div>`;
+  const items = ARCHIVE_ITEMS.map((item, i) => ({ ...item, i })).filter(it => category === 'all' || it.category === category);
+  if (!items.length) return emptyNote('No items yet — add some to ARCHIVE_ITEMS.');
+  return `<div class="archive-grid">${items.map(it => {
+    const cover = it.type === 'video' ? it.thumb : it.src;
+    return `<div class="archive-cell" onclick="openArchiveItem(${it.i})" title="${esc(it.caption)}">
+      ${it.type === 'video' ? '<div class="archive-video-badge">▶</div>' : ''}
+      ${cover ? `<img src="${esc(cover)}" alt="${esc(it.caption)}" loading="lazy">` : `<span>${it.caption}</span>`}
+    </div>`;
+  }).join('')}</div>`;
 }
 
 function renderArchiveViewer(item){
-  if(item.type==='video'){
-    if(item.src){
-      return `<video src="${item.src}" controls autoplay style="width:100%;height:100%;object-fit:contain;background:#000;"></video>`;
-    }
-    if(item.instagramUrl){
-      return `<div class="photo-placeholder" style="cursor:pointer;" onclick="openExternal('${item.instagramUrl}')">
-        <div class="photo-placeholder-icon">▶️</div>
-        <div class="photo-placeholder-text">Watch on Instagram ↗</div>
-      </div>`;
-    }
+  const fill = 'width:100%;height:100%;background:#000;';
+  if (item.type === 'video') {
+    if (item.embed) return `<iframe src="${esc(item.embed)}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen style="${fill}border:0;"></iframe>`;
+    if (item.src)   return `<video src="${esc(item.src)}" controls autoplay playsinline style="${fill}object-fit:contain;"></video>`;
+    if (item.link)  return `<div class="photo-placeholder" style="cursor:pointer" onclick="openExternal('${esc(item.link)}')"><div class="photo-placeholder-icon">▶️</div><div class="photo-placeholder-text">Watch video ↗</div></div>`;
     return `<div class="photo-placeholder"><div class="photo-placeholder-icon">🎬</div><div class="photo-placeholder-text">Add a video source</div></div>`;
   }
-  if(item.src){
-    return `<img src="${item.src}" style="width:100%;height:100%;object-fit:contain;background:#000;">`;
-  }
+  if (item.src) return `<img src="${esc(item.src)}" alt="${esc(item.caption)}" style="${fill}object-fit:contain;">`;
   return `<div class="photo-placeholder"><div class="photo-placeholder-icon">🖼️</div><div class="photo-placeholder-text">${item.caption}</div></div>`;
 }
 
-function openArchiveItem(id){
-  const item=ARCHIVE_ITEMS.find(i=>i.id===id);
-  if(!item)return;
-  const winId='archive-view-'+id;
-  if(!winConfigs[winId]){
-    winConfigs[winId]={
-      title:item.caption,
-      width:item.type==='video' ? 480:460,
-      height:item.type==='video' ? 420:460,
-      flush:true,
-      render:()=>renderArchiveViewer(item)
-    };
-  }
-  openWindow(winId);
+function openArchiveItem(i){
+  const item = ARCHIVE_ITEMS[i];
+  const id = 'archive-view-' + i;
+  const tall = item.type === 'video' && item.embed;   // vertical reels need a taller window
+  winConfigs[id] ||= { title: item.caption, width: tall ? 420 : 480, height: tall ? 640 : 460, flush: true, render: () => renderArchiveViewer(item) };
+  openWindow(id);
 }
 
 function openArchiveTab(category){
   openWindow('archive');
-  const win=openWindows['archive'];
-  if(!win)return;
-  const sidebarItem=win.querySelector(`.sidebar-item[data-tab="${category}"]`);
-  if(sidebarItem)switchTab(sidebarItem);
+  const tab = openWindows.archive?.querySelector(`.sidebar-item[data-tab="${category}"]`);
+  if (tab) switchTab(tab);
 }
 
+/* Build a Finder-style window config from a list of tabs */
+const finder = (title, width, height, tabs) => ({ title, width, height, finder: true, sidebarItems: tabs });
 
-const winConfigs={
-  about:{
-    title:'aboutme.txt',
-    width:480,height:440,
-    flush:true,
-    render:()=>`<div class="txt-viewer">Hi, I'm Zara!I am a marketing graduate from Baruch College with a minor in Psychology, interested in using consumer insights to develop effective, data-driven marketing strategies. Through internships in marketing, media, and emerging technology, I have gained experience in social media management, content creation, SEO, digital campaigns, market research, and event marketing.</div>`
-  },
-  'about-photo':{
-    title:'IMG_0142.heic',
-    width:360,height:460,
-    flush:true,
-    render:()=>`
-      <img src="zarakhan-photo.jpg" style="width:100%;height:100%;object-fit:cover;">`
-  },
-  resume:{
-    title:'Resume.pdf',
-    width:650,height:520,
-    render:()=>`
+const projectTiles = ids => `<div class="file-grid">${ids.map(id =>
+  fileItem(`openWindow('${id}')`, img(PROJECTS[id].icon), PROJECTS[id].title)).join('')}</div>`;
+
+const resourceRows = list => `<div class="resource-list">${list.map(r =>
+  `<div class="resource-row"><span class="resource-row-icon">${r.mark}</span><div><p class="rname">${r.name}</p><p class="rdesc">${r.desc}</p></div></div>`).join('')}</div>`;
+
+const resourceGroups = list => [...new Set(list.map(r => r.group))].map(g =>
+  `<p class="resource-group">${g}</p>${resourceRows(list.filter(r => r.group === g))}`).join('');
+
+
+/* ═══════════════════════════════════════════════════════════
+   4. WINDOW CONFIGS
+═══════════════════════════════════════════════════════════ */
+const winConfigs = {
+  about: { title: 'aboutme.txt', width: 480, height: 440, flush: true, render: () => `<div class="txt-viewer">${ABOUT_TEXT}</div>` },
+  'about-photo': { title: 'IMG_0142.heic', width: 360, height: 460, flush: true, render: () => `<img src="zarakhan-photo.jpg" alt="Zara Khan" style="width:100%;height:100%;object-fit:cover;">` },
+
+  resume: {
+    title: 'Resume.pdf', width: 650, height: 520,
+    render: () => `
       <div class="win-page">
         <h1>Zara Khan</h1>
-        <p style="margin-bottom:0;"><a class="contact-link" href="mailto:khan.zaraali@outlook.com">khan.zaraali@outlook.com</a></p>
+        <p style="margin-bottom:0"><a class="contact-link" href="mailto:khan.zaraali@outlook.com">khan.zaraali@outlook.com</a></p>
         <h2>Experience</h2>
-        <p><strong>Intern, LPIE</strong> | Jun 2026 - Present<br>Digital media management and content creation.</p>
+        <p><strong>Intern, Repurpose</strong> | Jun 2026 - Present<br>Digital media management and content creation.</p>
         <p><strong>Intern, The Trops</strong> | Feb 2026 - May 2026<br>Event management, digital media editing, and content creation.</p>
         <p><strong>Intern, Grammercy Global</strong> | Aug 2025 - Dec 2025<br>Formulating targeted ads, web management, and content creation.</p>
         <p><strong>Intern, Web 3 Is A Joke</strong> | Feb 2024 - Apr 2024<br>Managing digital spaces, reaching out to prospective guests, and coordinating live online events.</p>
-
         <h2>Education</h2>
         <p><strong>BBA Marketing Management</strong> | CUNY Baruch College, Aug 2022 - May 2026</p>
         <h2>Skills</h2>
         <div class="skill-grid">
-          <span class="skill-chip">Content Planning</span>
-          <span class="skill-chip">Research</span>
-          <span class="skill-chip">Graphic Design</span>
-          <span class="skill-chip">Writing</span>
-          <span class="skill-chip">SEO</span>
-          <span class="skill-chip">Marketing Strategy</span>
-          <span class="skill-chip">Branding Strategy</span>
-          <span class="skill-chip">Statistical Analysis</span>
-          <span class="skill-chip">Business Communication</span>
-
+          ${['Content Planning','Research','Graphic Design','Writing','SEO','Marketing Strategy','Branding Strategy','Statistical Analysis','Business Communication'].map(s => `<span class="skill-chip">${s}</span>`).join('')}
         </div>
-        <div style="margin-top:20px;">
-          <a class="contact-link" href="https://drive.google.com/file/d/1QHh1zLCF0Q-JdUURuaYDZ1tCQFSB7Hc0/view?usp=sharing" target="_blank">⬇ Download PDF ↗</a>
-        </div>
+        <div style="margin-top:20px"><a class="contact-link" href="https://drive.google.com/file/d/1QHh1zLCF0Q-JdUURuaYDZ1tCQFSB7Hc0/view?usp=sharing" target="_blank" rel="noopener">⬇ Download PDF ↗</a></div>
       </div>`
   },
-  projects:{
-    title:'Projects',
-    width:660,height:460,
-    finder:true,
-    sidebarItems:[
-      {icon:'<img src="icon-p1.png">',label:'All Projects',active:true,render:()=>`
-        <div class="file-grid">
-          <div class="file-item" onclick="openWindow('p1')"><div class="file-item-icon"><img src="icon-p1.png"></div><div class="file-item-name">The Trops</div></div>
-          <div class="file-item" onclick="openWindow('p2')"><div class="file-item-icon"><img src="icon-p2.png"></div><div class="file-item-name">Grammercy Global</div></div>
-          <div class="file-item" onclick="openWindow('p3')"><div class="file-item-icon"><img src="icon-p3.png"></div><div class="file-item-name">LPIE</div></div>
-        </div>`},
-      {icon:'<img src="green.png">',label:'The Trops',render:()=>`
-        <div class="file-grid">
-          <div class="file-item" onclick="openWindow('p1')"><div class="file-item-icon"><img src="icon-p1.png"></div><div class="file-item-name">Project 01<br>The Trops</div></div>
-        </div>`},
-      {icon:'<img src="orange.png">',label:'Grammercy Global',render:()=>`
-        <div class="file-grid">
-          <div class="file-item" onclick="openWindow('p2')"><div class="file-item-icon"><img src="icon-p2.png"></div><div class="file-item-name">Project 02<br>Grammercy Global</div></div>
-        </div>`},
-      {icon:'<img src="blue.png">',label:'LPIE',render:()=>`
-        <div class="file-grid">
-          <div class="file-item" onclick="openWindow('p3')"><div class="file-item-icon"><img src="icon-p3.png"></div><div class="file-item-name">Project 03<br>LPIE</div></div>
-        </div>`}
-    ]
-  },
-  p1:{
-    title:PROJECTS.p1.title,
-    width:620,height:400,
-    flush:true,
-    render:()=>renderProjectFiles('p1')
-  },
-  'txt-p1':{
-    title:'TL;DR.txt',
-    width:480,height:420,
-    flush:true,
-    render:()=>renderTxtViewer('p1')
-  },
-  p2:{
-    title:PROJECTS.p2.title,
-    width:620,height:400,
-    flush:true,
-    render:()=>renderProjectFiles('p2')
-  },
-  'txt-p2':{
-    title:'TL;DR.txt',
-    width:480,height:420,
-    flush:true,
-    render:()=>renderTxtViewer('p2')
-  },
-  p3:{
-    title:PROJECTS.p3.title,
-    width:620,height:400,
-    flush:true,
-    render:()=>renderProjectFiles('p3')
-  },
-  'txt-p3':{
-    title:'TL;DR.txt',
-    width:480,height:420,
-    flush:true,
-    render:()=>renderTxtViewer('p3')
-  },
-  archive:{
-    title:'Archive',
-    width:620,height:480,
-    finder:true,
-     sidebarItems:[
-      {icon:'<img src="download.png">',label:'All',tab:'all',active:true,render:()=>renderArchiveGrid('all')},
-      {icon:'<img src="green.png">',label:'The Trops',tab:'trops',render:()=>renderArchiveGrid('trops')},
-      {icon:'<img src="orange.png">',label:'Grammercy Global',tab:'grammercy',render:()=>renderArchiveGrid('grammercy')},
-      {icon:'<img src="blue.png">',label:'LPIE',tab:'lpie',render:()=>renderArchiveGrid('lpie')},
-      {icon:'<img src="purple.png">',label:'Psychology Club',tab:'psych',render:()=>renderArchiveGrid('psych')}
-    ]
-  },
-  resources:{
-    title:'Resources',
-    width:580,height:460,
-    finder:true,
-    sidebarItems:[
-      {icon:'<img src="download.png">',label:'All',active:true,render:()=>`
-        <div style="padding:4px 0;">
-          <p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint);margin-bottom:8px;">Typography</p>
-          <div class="resource-list">
-            <div class="resource-row"><span class="resource-row-icon">Gg</span><div class="resource-row-text"><p class="rname">Google Fonts</p><p class="rdesc">Free open-source typefaces</p></div></div>
-            <div class="resource-row"><span class="resource-row-icon">Ar</span><div class="resource-row-text"><p class="rname">Are.na</p><p class="rdesc">Visual research &amp; moodboarding</p></div></div>
-          </div>
-          <p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--faint);margin:14px 0 8px;">Design Tools</p>
-          <div class="resource-list">
-            <div class="resource-row"><span class="resource-row-icon">Fi</span><div class="resource-row-text"><p class="rname">Figma</p><p class="rdesc">Interface design &amp; prototyping</p></div></div>
-            <div class="resource-row"><span class="resource-row-icon">Cl</span><div class="resource-row-text"><p class="rname">Coolors</p><p class="rdesc">Fast colour palette generator</p></div></div>
-            <div class="resource-row"><span class="resource-row-icon">Be</span><div class="resource-row-text"><p class="rname">Behance</p><p class="rdesc">Portfolio inspiration</p></div></div>
-          </div>
-        </div>`},
-      {icon:'<img src="typography-icon.png">',label:'Typography',render:()=>`
-        <div style="padding:4px 0;">
-          <div class="resource-list">
-            <div class="resource-row"><span class="resource-row-icon">Gg</span><div class="resource-row-text"><p class="rname">Google Fonts</p><p class="rdesc">Free open-source typefaces</p></div></div>
-            <div class="resource-row"><span class="resource-row-icon">Ar</span><div class="resource-row-text"><p class="rname">Are.na</p><p class="rdesc">Visual research &amp; moodboarding</p></div></div>
-            <div class="resource-row"><span class="resource-row-icon">Ty</span><div class="resource-row-text"><p class="rname">Typewolf</p><p class="rdesc">Font pairing inspiration</p></div></div>
-          </div>
-        </div>`},
-      {icon:'<img src="design-tools-icon.png">',label:'Design Tools',render:()=>`
-        <div style="padding:4px 0;">
-          <div class="resource-list">
-            <div class="resource-row"><span class="resource-row-icon">Fi</span><div class="resource-row-text"><p class="rname">Figma</p><p class="rdesc">Interface design &amp; prototyping</p></div></div>
-            <div class="resource-row"><span class="resource-row-icon">Cl</span><div class="resource-row-text"><p class="rname">Coolors</p><p class="rdesc">Fast colour palette generator</p></div></div>
-            <div class="resource-row"><span class="resource-row-icon">Be</span><div class="resource-row-text"><p class="rname">Behance</p><p class="rdesc">Portfolio inspiration</p></div></div>
-          </div>
-        </div>`}
-    ]
-  },
-  contact:{
-    title:'Contact — Zara Khan',
-    width:520,height:420,
-    render:()=>`
+
+  contact: {
+    title: 'Contact — Zara Khan', width: 520, height: 420,
+    render: () => `
       <div class="win-page">
         <h1>Say hello</h1>
         <p>Open to freelance projects and full-time roles. Let's talk.</p>
-        <div class="contact-row" style="margin-bottom:20px;">
+        <div class="contact-row">
           <a class="contact-link" href="mailto:hello@zarakhan.com">✉️ hello@zarakhan.com</a>
           <a class="contact-link" href="#">🔗 LinkedIn ↗</a>
           <a class="contact-link" href="#">📷 Instagram ↗</a>
@@ -1251,214 +577,152 @@ const winConfigs={
         </form>
       </div>`
   },
-  finder:{
-    title:'Finder',
-    width:660,height:440,
-    finder:true,
-    sidebarItems:[
-      {icon:'<img src="download.png">',label:'All',tab:'all',active:true,render:()=>`
-        <div class="file-grid">
-          <div class="file-item" onclick="openWindow('about-photo');openWindow('about')"><div class="file-item-icon"><img src="notes-icon.png"></div><div class="file-item-name">About Me</div></div>
-          <div class="file-item" onclick="openWindow('p1')"><div class="file-item-icon"><img src="icon-p1.png"></div><div class="file-item-name">Project 01</div></div>
-          <div class="file-item" onclick="openWindow('p2')"><div class="file-item-icon"><img src="icon-p2.png"></div><div class="file-item-name">Project 02</div></div>
-          <div class="file-item" onclick="openWindow('p3')"><div class="file-item-icon"><img src="icon-p3.png"></div><div class="file-item-name">Project 03</div></div>
-          <div class="file-item" onclick="openWindow('archive')"><div class="file-item-icon"><img src="photos-icon.png"></div><div class="file-item-name">Archive</div></div>
-          <div class="file-item" onclick="openWindow('resources')"><div class="file-item-icon"><img src="books-icon.png"></div><div class="file-item-name">Resources</div></div>
-          <div class="file-item" onclick="openWindow('contact')"><div class="file-item-icon">✉️</div><div class="file-item-name">Contact</div></div>
-          <div class="file-item"><div class="file-item-icon">📄</div><div class="file-item-name">Resume.pdf</div></div>
-        </div>`},
-      {icon:'<img src="icon-p1.png">',label:'Projects',tab:'projects',render:()=>`
-        <div class="file-grid">
-          <div class="file-item" onclick="openWindow('p1')"><div class="file-item-icon"><img src="icon-p1.png"></div><div class="file-item-name">Project 01</div></div>
-          <div class="file-item" onclick="openWindow('p2')"><div class="file-item-icon"><img src="icon-p2.png"></div><div class="file-item-name">Project 02</div></div>
-          <div class="file-item" onclick="openWindow('p3')"><div class="file-item-icon"><img src="icon-p3.png"></div><div class="file-item-name">Project 03</div></div>
-        </div>`},
-      {icon:'<img src="photos-icon.png">',label:'Archive',tab:'archive',render:()=>`
-        <div class="file-grid">
-          <div class="file-item" onclick="openWindow('archive')"><div class="file-item-icon"><img src="photos-icon.png"></div><div class="file-item-name">Archive</div></div>
-        </div>`},
-      {icon:'<img src="books-icon.png">',label:'Resources',tab:'resources',render:()=>`
-        <div class="file-grid">
-          <div class="file-item" onclick="openWindow('resources')"><div class="file-item-icon"><img src="books-icon.png"></div><div class="file-item-name">Resources</div></div>
-        </div>`}
-    ]
-  }
+
+  projects: finder('Projects', 660, 460, [
+    { icon: img('icon-p1.png'), label: 'All Projects', active: true, render: () => projectTiles(Object.keys(PROJECTS)) },
+    ...Object.entries(PROJECTS).map(([id, p]) => ({ icon: img(p.dot), label: p.title, render: () => projectTiles([id]) }))
+  ]),
+
+  archive: finder('Archive', 620, 480, [
+    { icon: img('download.png'), label: 'All', tab: 'all', active: true, render: () => renderArchiveGrid('all') },
+    ...ARCHIVE_CATEGORIES.map(c => ({ icon: img(c.icon), label: c.label, tab: c.key, render: () => renderArchiveGrid(c.key) }))
+  ]),
+
+  resources: finder('Resources', 580, 460, [
+    { icon: img('download.png'), label: 'All', active: true, render: () => resourceGroups(RESOURCES) },
+    ...['Typography', 'Design Tools'].map(g => ({
+      icon: img(g === 'Typography' ? 'typography-icon.png' : 'design-tools-icon.png'),
+      label: g, render: () => resourceRows(RESOURCES.filter(r => r.group === g))
+    }))
+  ]),
+
+  finder: finder('Finder', 660, 440, [
+    { icon: img('download.png'), label: 'All', tab: 'all', active: true, render: () => `<div class="file-grid">
+      ${fileItem(`openWindow('about-photo');openWindow('about')`, img('notes-icon.png'), 'About Me')}
+      ${Object.entries(PROJECTS).map(([id, p], n) => fileItem(`openWindow('${id}')`, img(p.icon), `Project 0${n + 1}`)).join('')}
+      ${fileItem(`openWindow('archive')`, img('photos-icon.png'), 'Archive')}
+      ${fileItem(`openWindow('resources')`, img('books-icon.png'), 'Resources')}
+      ${fileItem(`openWindow('contact')`, '✉️', 'Contact')}
+      ${fileItem(`openWindow('resume')`, '📄', 'Resume.pdf')}
+    </div>` },
+    { icon: img('icon-p1.png'), label: 'Projects', tab: 'projects', render: () => projectTiles(Object.keys(PROJECTS)) },
+    { icon: img('photos-icon.png'), label: 'Archive', tab: 'archive', render: () => `<div class="file-grid">${fileItem(`openWindow('archive')`, img('photos-icon.png'), 'Archive')}</div>` },
+    { icon: img('books-icon.png'), label: 'Resources', tab: 'resources', render: () => `<div class="file-grid">${fileItem(`openWindow('resources')`, img('books-icon.png'), 'Resources')}</div>` }
+  ])
 };
 
-function getWindowPosition(id,cfg){
-  // Special case: the About Me pair should sit side-by-side,
-  // like a photo with its caption note next to it — never overlapping.
-  if(id==='about-photo'){
-    return {left:Math.max(80,window.innerWidth*0.15),top:110};
-  }
-  if(id==='about'){
-    const photoWin=openWindows['about-photo'];
-    if(photoWin){
-      const pLeft=parseInt(photoWin.style.left,10)||0;
-      const pTop=parseInt(photoWin.style.top,10)||0;
-      const pWidth=photoWin.offsetWidth||360;
-      return {left:pLeft+pWidth+46,top:pTop+130};
-    }
-    return {left:Math.max(80,window.innerWidth*0.15)+430,top:240};
-  }
+/* Project folder + TL;DR windows are generated from PROJECTS */
+Object.entries(PROJECTS).forEach(([id, p]) => {
+  winConfigs[id] = { title: p.title, width: 620, height: 400, flush: true, render: () => renderProjectFiles(id) };
+  winConfigs['txt-' + id] = { title: 'TL;DR.txt', width: 480, height: 420, flush: true, render: () => `<div class="txt-viewer">${p.tldr}</div>` };
+});
 
-  // Default: cascade each new window a bit further than the last,
-  // wrapping back around before it runs off-screen.
-  if(cascadeX+cfg.width>window.innerWidth-40 || cascadeY+cfg.height>window.innerHeight-140){
-    cascadeX=110;cascadeY=80;
+
+/* ═══════════════════════════════════════════════════════════
+   5. WINDOW SYSTEM
+═══════════════════════════════════════════════════════════ */
+const overlay = $('winOverlay');
+const openWindows = {};
+let zTop = 600, cascadeX = 110, cascadeY = 80;
+
+function getWindowPosition(id, cfg){
+  // About Me: photo and note sit side by side
+  if (id === 'about-photo') return { left: Math.max(80, innerWidth * 0.15), top: 110 };
+  if (id === 'about') {
+    const photo = openWindows['about-photo'];
+    if (photo) return { left: parseInt(photo.style.left, 10) + photo.offsetWidth + 46, top: parseInt(photo.style.top, 10) + 130 };
+    return { left: Math.max(80, innerWidth * 0.15) + 430, top: 240 };
   }
-  const pos={left:cascadeX,top:cascadeY};
-  cascadeX+=42;cascadeY+=38;
+  // Everything else cascades
+  if (cascadeX + cfg.width > innerWidth - 40 || cascadeY + cfg.height > innerHeight - 140) { cascadeX = 110; cascadeY = 80; }
+  const pos = { left: cascadeX, top: cascadeY };
+  cascadeX += 42; cascadeY += 38;
   return pos;
 }
-let cascadeX=110,cascadeY=80;
 
 function openWindow(id){
-  if(openWindows[id]){
-    focusWindow(openWindows[id]);
-    return;
-  }
-  const cfg=winConfigs[id];
-  if(!cfg)return;
+  if (openWindows[id]) return focusWindow(openWindows[id]);
+  const cfg = winConfigs[id];
+  if (!cfg) return;
 
-  overlay.classList.add('has-windows');
-  zTop+=2;
+  const pos = getWindowPosition(id, cfg);
+  const w = document.createElement('div');
+  w.className = 'window';
+  w.style.cssText = `width:${cfg.width}px;height:${cfg.height}px;top:${pos.top}px;left:${pos.left}px;z-index:${++zTop};`;
 
-  const pos=getWindowPosition(id,cfg);
-  const w=document.createElement('div');
-  w.className='window focused';
-  w.style.cssText=`
-    width:${cfg.width}px;
-    height:${cfg.height}px;
-    top:${pos.top}px;
-    left:${pos.left}px;
-    z-index:${zTop};
-  `;
+  const chrome = `
+    <div class="win-chrome">
+      <div class="win-btn win-btn-close" onclick="closeWindow('${id}',event)" title="Close"></div>
+      <div class="win-btn win-btn-min"></div>
+      <div class="win-btn win-btn-max"></div>
+      <span class="win-title">${cfg.title}</span>
+    </div>`;
 
-  // Build finder layout vs simple
-  if(cfg.finder){
-    // Determine active tab key (first item by default)
-    const firstTab = cfg.sidebarItems[0].tab || cfg.sidebarItems[0].label;
-
-    const sidebar = cfg.sidebarItems.map(s => {
-      const tabKey = s.tab || s.label;
-      return `<div class="sidebar-item${s.active ? ' active' : ''}" data-winid="${id}" data-tab="${tabKey}" onclick="switchTab(this)">
+  if (cfg.finder) {
+    const sidebar = cfg.sidebarItems.map(s => `
+      <div class="sidebar-item${s.active ? ' active' : ''}" data-winid="${id}" data-tab="${s.tab || s.label}" onclick="switchTab(this)">
         <span class="sidebar-icon">${s.icon}</span>${s.label}
-      </div>`;
-    }).join('');
-
-    // Build all tab panels; only the first is visible
-    const panels = cfg.sidebarItems.map((s, i) => {
-      const tabKey = s.tab || s.label;
-      return `<div class="win-tab-panel" data-panel="${tabKey}" style="display:${i===0?'block':'none'};height:100%;">${s.render ? s.render() : cfg.render()}</div>`;
-    }).join('');
-
-    w.innerHTML = `
-      <div class="win-chrome" data-winchrome="${id}">
-        <div class="win-btn win-btn-close" onclick="closeWindow('${id}',event)" title="Close"></div>
-        <div class="win-btn win-btn-min" title="Minimise"></div>
-        <div class="win-btn win-btn-max" title="Maximise"></div>
-        <span class="win-title">${cfg.title}</span>
-      </div>
-      <div class="win-finder">
-        <div class="win-sidebar">
-          <div class="sidebar-section">Favourites</div>
-          ${sidebar}
-        </div>
-        <div class="win-content">${panels}</div>
-      </div>`;
+      </div>`).join('');
+    const panels = cfg.sidebarItems.map((s, i) =>
+      `<div class="win-tab-panel" data-panel="${s.tab || s.label}" style="display:${i === 0 ? 'block' : 'none'}">${s.render()}</div>`).join('');
+    w.innerHTML = `${chrome}<div class="win-finder"><div class="win-sidebar"><div class="sidebar-section">Favourites</div>${sidebar}</div><div class="win-content">${panels}</div></div>`;
   } else {
-    const bodyClass = cfg.flush ? 'win-body-flush' : 'win-body';
-    w.innerHTML=`
-      <div class="win-chrome" data-winchrome="${id}">
-        <div class="win-btn win-btn-close" onclick="closeWindow('${id}',event)" title="Close"></div>
-        <div class="win-btn win-btn-min" title="Minimise"></div>
-        <div class="win-btn win-btn-max" title="Maximise"></div>
-        <span class="win-title">${cfg.title}</span>
-      </div>
-      <div class="${bodyClass}">${cfg.render()}</div>`;
+    w.innerHTML = `${chrome}<div class="${cfg.flush ? 'win-body-flush' : 'win-body'}">${cfg.render()}</div>`;
   }
 
   overlay.appendChild(w);
-  openWindows[id]=w;
+  openWindows[id] = w;
+  w.addEventListener('mousedown', () => focusWindow(w));
 
-  // Focus on click anywhere on window
-  w.addEventListener('mousedown',()=>focusWindow(w));
-
-  // Make window draggable by title bar
-  const chrome=w.querySelector('.win-chrome');
-  chrome.addEventListener('mousedown',e=>{
-    if(e.target.classList.contains('win-btn'))return;
-    const rect=w.getBoundingClientRect();
-    const ox=e.clientX-rect.left,oy=e.clientY-rect.top;
-    function onMove(e){
-      let x=e.clientX-ox,y=e.clientY-oy;
-      x=Math.max(0,Math.min(x,window.innerWidth-w.offsetWidth));
-      y=Math.max(28,Math.min(y,window.innerHeight-w.offsetHeight-80));
-      w.style.left=x+'px';w.style.top=y+'px';
-    }
-    document.addEventListener('mousemove',onMove);
-    document.addEventListener('mouseup',()=>document.removeEventListener('mousemove',onMove),{once:true});
+  // Drag by title bar
+  w.querySelector('.win-chrome').addEventListener('mousedown', e => {
+    if (e.target.classList.contains('win-btn')) return;
+    const r = w.getBoundingClientRect();
+    const ox = e.clientX - r.left, oy = e.clientY - r.top;
+    const move = ev => {
+      w.style.left = Math.max(0, Math.min(ev.clientX - ox, innerWidth - w.offsetWidth)) + 'px';
+      w.style.top  = Math.max(28, Math.min(ev.clientY - oy, innerHeight - w.offsetHeight - 80)) + 'px';
+    };
+    document.addEventListener('mousemove', move);
+    document.addEventListener('mouseup', () => document.removeEventListener('mousemove', move), { once: true });
     e.preventDefault();
   });
 
-  // Update dock dot
-  const dBtn=document.getElementById('dockbtn-'+id);
-  if(dBtn)dBtn.classList.add('open');
+  $('dockbtn-' + id)?.classList.add('open');
 }
 
-function focusWindow(w){
-  zTop+=2;w.style.zIndex=zTop;
+function focusWindow(w){ w.style.zIndex = ++zTop; }
+
+function switchTab(el){
+  const w = openWindows[el.dataset.winid];
+  if (!w) return;
+  w.querySelectorAll('.sidebar-item').forEach(s => s.classList.toggle('active', s === el));
+  w.querySelectorAll('.win-tab-panel').forEach(p => p.style.display = p.dataset.panel === el.dataset.tab ? 'block' : 'none');
 }
 
-function switchTab(sidebarEl){
-  const winId = sidebarEl.dataset.winid;
-  const tabKey = sidebarEl.dataset.tab;
-  const w = openWindows[winId];
-  if(!w) return;
-  // Update sidebar active state
-  w.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
-  sidebarEl.classList.add('active');
-  // Show correct panel
-  w.querySelectorAll('.win-tab-panel').forEach(panel => {
-    panel.style.display = panel.dataset.panel === tabKey ? 'block' : 'none';
-  });
-}
-
-function closeWindow(id,e){
-  if(e)e.stopPropagation();
-  const w=openWindows[id];
-  if(!w)return;
+function closeWindow(id, e){
+  e?.stopPropagation();
+  const w = openWindows[id];
+  if (!w) return;
   w.classList.add('closing');
-  setTimeout(()=>{
-    w.remove();
-    delete openWindows[id];
-    if(Object.keys(openWindows).length===0)overlay.classList.remove('has-windows');
-    const dBtn=document.getElementById('dockbtn-'+id);
-    if(dBtn)dBtn.classList.remove('open');
-  },160);
+  delete openWindows[id];
+  $('dockbtn-' + id)?.classList.remove('open');
+  setTimeout(() => w.remove(), 160);
 }
 
-function closeAllWindows(){
-  Object.keys(openWindows).forEach(id=>closeWindow(id));
-}
-
-/* Click outside any open window closes it.
-   Runs on the CAPTURE phase so it always fires before
-   a dock/menu/icon's own click handler — meaning if you
-   click something that opens a new window, the old ones
-   close first and the new one still opens cleanly. */
-document.addEventListener('mousedown',function(e){
-  if(Object.keys(openWindows).length===0)return;
-  if(e.target.closest('.window'))return;
-  closeAllWindows();
-},true);
+/* Clicking outside every window closes them all (capture phase, so a click that
+   opens a new window closes the old ones first). */
+document.addEventListener('mousedown', e => {
+  if (e.target.closest('.window')) return;
+  Object.keys(openWindows).forEach(id => closeWindow(id));
+}, true);
 
 function handleForm(e){
   e.preventDefault();
-  const btn=e.target.querySelector('.form-btn');
-  btn.textContent='Sent ✓';btn.style.background='#4a8a5c';
-  setTimeout(()=>{btn.textContent='Send message';btn.style.background='';e.target.reset();},3000);
+  const btn = e.target.querySelector('.form-btn');
+  btn.textContent = 'Sent ✓';
+  btn.style.background = '#4a8a5c';
+  setTimeout(() => { btn.textContent = 'Send message'; btn.style.background = ''; e.target.reset(); }, 3000);
 }
 </script>
 </body>
