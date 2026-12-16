@@ -1,0 +1,41 @@
+archive/
+    ├── repurpose/
+    │   ├── instagram/
+    │   ├── jill-platner.png
+    │   ├── jill-platner.png
+    │   ├── jill-platner.png
+    │   ├── jill-platner.png
+    │   ├── linkedin/
+    │   ├── substack/
+
+    ├── trops/
+    │   ├── jill-platner.png
+    │   ├── jill-platner-reel.mp4
+    │   ├── welling-court-reel.mp4
+    │   ├── abraham-lincoln-reel.mp4
+    │   ├── mobile-app-1.png
+    │   └── kathryn-markel-reel.mp4
+
+    ├── grammercy/
+    │   ├── berlin-oats-1.png
+    │   ├── berlin-oats-2.png
+    │   ├── delta-fitness-1.png
+    │   ├── delta-fitness-2r.png
+    │   ├── ai-in-digital-marketing.png
+    │   ├── comic-1.png
+    │   └── comic-2.mp4
+
+    └── psych/
+    │   ├── club-fair.png
+    │   ├── starr-workshop.png
+    │   ├── social-hour.png
+    │   ├── prevent-midterm-burnout.png
+    │   ├── spring-break.png
+    │   ├── welcome.png
+    │   ├── gim.png
+    │   ├── happy-holidays.png
+    │   ├── game-day.png
+    │   ├── club-fair-2.png
+    │   ├── study-group.png
+    │   ├── commitee-application.png
+    │   └── group-talk.mp4
